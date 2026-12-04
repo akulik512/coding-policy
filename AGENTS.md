@@ -33,5 +33,10 @@ rules. When in doubt, leave it out and ask the owner.
   entry to `CHANGELOG.md` in the same change.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`,
   `chore:`, ...).
+- Changes reach `main` only through pull requests, merged with squash. The
+  history of `main` is made of PR titles: each PR becomes one commit whose
+  subject is the PR title, so the title must follow
+  `<type>(<scope>): <imperative summary>`. Branch commits survive only in
+  the body of that squash commit.
 - Never publish to the Tessl registry, push, or create remotes unless the
   owner asks for it explicitly.
