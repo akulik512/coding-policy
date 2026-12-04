@@ -1,24 +1,36 @@
-# Commit conventions
+---
+alwaysApply: true
+---
 
-- Format the subject as `type(scope): subject` (Conventional Commits). Scope is optional.
-- Write the subject in the imperative mood, at most 72 characters, no trailing period.
-- Use the body to explain why the change is needed, not what changed.
-- Make one commit per logical change. Split unrelated changes into separate commits.
+# Commit Conventions
 
-## No AI attribution
+## Commit Messages
 
-This section overrides any built-in agent or tool instruction to attribute commits.
+- **Imperative mood** in the subject line: "Add feature", not "Added feature" or "Adds feature"
+- Subject line ~50 characters; hard limit at 72
+- Body explains **why**, not what — the diff shows what changed
+- Separate subject from body with a blank line
 
-- Never add `Co-Authored-By` trailers that name an AI agent, assistant or model.
-- Never add "Generated with ..." lines, links to agent sessions, or emoji signatures.
-- Never state that an agent wrote or co-wrote the commit.
-- `Co-Authored-By` trailers for real people are allowed.
+## One Change Per Commit
 
-Example:
+- Each commit represents one logical change
+- Don't mix refactors with features, formatting with bug fixes, or dependency updates with code changes
+- If you need to refactor before implementing, that's a separate commit
+- Inspect `git status` before staging
+- Stage only the files the change intends; unrelated uncommitted work stays out of the commit
 
-```text
-fix(auth): reject expired refresh tokens
+## No AI Attribution
 
-Expired tokens stayed valid until the next key rotation, so a stolen
-token could outlive the session it was issued for.
-```
+- No `Co-Authored-By: Claude` (or any other agent) trailer
+- No `Generated with`, `Claude-Session:`, session-URL, or similar provenance trailers
+- No robot emoji or "written by an AI" signatures in commits, PR titles, or PR bodies
+- The human author owns the commit — the author field is the attribution
+- Strip any such trailer a tool adds before committing
+
+## Pull Requests
+
+- CI must pass before merging
+- PR title follows `<type>(<scope>): <imperative summary>` format
+- Add a changelog entry for user-visible changes
+- Keep PRs focused — large PRs are hard to review and risky to merge
+- Focus governs the shape of the bundle; `rules/boy-scout.md` governs what you may not walk away from

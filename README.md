@@ -8,7 +8,7 @@ A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding age
 
 | Type | Name | Purpose |
 |------|------|---------|
-| Rule | `rules/commit-conventions.md` | Conventional Commits format, one commit per logical change, no AI attribution |
+| Rule | `rules/commit-conventions.md` | Commit message style, one change per commit, no AI attribution, PR conventions |
 | Rule | `rules/boy-scout.md` | Leave the codebase better than you found it; fix or record what you notice |
 
 ## Scope
