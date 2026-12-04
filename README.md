@@ -2,13 +2,14 @@
 
 A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding agents.
 
-**Status:** 0.1.1, not yet published to the Tessl registry.
+**Status:** 0.1.2, not yet published to the Tessl registry.
 
 ## Contents
 
 | Type | Name | Purpose |
 |------|------|---------|
 | Rule | `rules/commit-conventions.md` | Conventional Commits format, one commit per logical change, no AI attribution |
+| Rule | `rules/boy-scout.md` | Leave the codebase better than you found it; fix or record what you notice |
 
 ## Scope
 
