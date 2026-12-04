@@ -4,6 +4,18 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-04
+
+### Added
+
+- Rule `rules/commit-conventions.md`: Conventional Commits format, one commit
+  per logical change, and no AI attribution in commit messages.
+- Patch-only versioning policy in `AGENTS.md`.
+
+### Fixed
+
+- `tessl plugin lint` passes now that the package declares a rule.
+
 ## [0.1.0] - 2026-12-04
 
 ### Added

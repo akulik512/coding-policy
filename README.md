@@ -2,8 +2,13 @@
 
 A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding agents.
 
-**Status:** skeleton (0.1.0). It contains no rules, skills or hooks yet and is
-not published to the Tessl registry.
+**Status:** 0.1.1, not yet published to the Tessl registry.
+
+## Contents
+
+| Type | Name | Purpose |
+|------|------|---------|
+| Rule | `rules/commit-conventions.md` | Conventional Commits format, one commit per logical change, no AI attribution |
 
 ## Scope
 
