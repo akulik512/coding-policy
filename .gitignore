@@ -1,0 +1,7 @@
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Output of `tessl plugin pack`
+*.tgz

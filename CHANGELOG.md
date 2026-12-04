@@ -1,0 +1,19 @@
+# Changelog
+
+All notable changes to this package are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and the package uses [Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - 2026-12-04
+
+### Added
+
+- Package skeleton: `.tessl-plugin/plugin.json` manifest, empty `rules/`,
+  `skills/` and `hooks/` directories, `README.md`, `AGENTS.md`.
+- Scope boundary: the package holds only language- and stack-agnostic content.
+
+### Known issues
+
+- `tessl plugin lint` (CLI 0.127.0) rejects the package because it does not
+  declare any rules, skills or hooks yet. This is expected for the skeleton
+  and goes away with the first rule.
