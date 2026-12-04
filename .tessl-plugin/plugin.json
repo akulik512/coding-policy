@@ -1,0 +1,11 @@
+{
+  "name": "akulik512/coding-policy",
+  "version": "0.1.4",
+  "description": "Language-agnostic rules, skills and hooks for AI coding agents.",
+  "private": false,
+  "rules": [
+    "./rules/commit-conventions.md",
+    "./rules/boy-scout.md"
+  ],
+  "skills": []
+}

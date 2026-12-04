@@ -1,0 +1,60 @@
+# Changelog
+
+All notable changes to this package are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and the package uses [Semantic Versioning](https://semver.org/).
+
+## [0.1.4] - 2026-12-04
+
+### Changed
+
+- `rules/commit-conventions.md`: commit subjects follow
+  `<type>(<scope>): <imperative summary>`, the same format as PR titles.
+
+## [0.1.3] - 2026-12-04
+
+### Fixed
+
+- `rules/boy-scout.md`: remove the reference to `rules/review-severity.md`,
+  which this package does not contain.
+
+## [0.1.2] - 2026-12-04
+
+### Added
+
+- Rule `rules/boy-scout.md`: fix problems you notice while working, or record
+  them in a follow-up.
+
+### Changed
+
+- Rule `rules/commit-conventions.md` rewritten. It adds staging discipline and
+  pull request rules.
+  The `type(scope): subject` format is now required for PR titles only, not
+  for commit subjects. Co-author trailers for real people are no longer
+  mentioned explicitly.
+
+## [0.1.1] - 2026-12-04
+
+### Added
+
+- Rule `rules/commit-conventions.md`: Conventional Commits format, one commit
+  per logical change, and no AI attribution in commit messages.
+- Patch-only versioning policy in `AGENTS.md`.
+
+### Fixed
+
+- `tessl plugin lint` passes now that the package declares a rule.
+
+## [0.1.0] - 2026-12-04
+
+### Added
+
+- Package skeleton: `.tessl-plugin/plugin.json` manifest, empty `rules/`,
+  `skills/` and `hooks/` directories, `README.md`, `AGENTS.md`.
+- Scope boundary: the package holds only language- and stack-agnostic content.
+
+### Known issues
+
+- `tessl plugin lint` (CLI 0.127.0) rejects the package because it does not
+  declare any rules, skills or hooks yet. This is expected for the skeleton
+  and goes away with the first rule.
