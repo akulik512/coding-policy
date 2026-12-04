@@ -23,12 +23,12 @@ and the package uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - Rule `rules/boy-scout.md`: fix problems you notice while working, or record
-  them in a follow-up. Taken verbatim from `gAmUssA/coding-policy`.
+  them in a follow-up.
 
 ### Changed
 
-- Rule `rules/commit-conventions.md` replaced verbatim with the version from
-  `gAmUssA/coding-policy`. It adds staging discipline and pull request rules.
+- Rule `rules/commit-conventions.md` rewritten. It adds staging discipline and
+  pull request rules.
   The `type(scope): subject` format is now required for PR titles only, not
   for commit subjects. Co-author trailers for real people are no longer
   mentioned explicitly.
