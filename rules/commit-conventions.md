@@ -6,7 +6,8 @@ alwaysApply: true
 
 ## Commit Messages
 
-- **Imperative mood** in the subject line: "Add feature", not "Added feature" or "Adds feature"
+- Subject follows `<type>(<scope>): <imperative summary>`, same as PR titles
+- **Imperative mood** in the subject line: "add feature", not "added feature" or "adds feature"
 - Subject line ~50 characters; hard limit at 72
 - Body explains **why**, not what — the diff shows what changed
 - Separate subject from body with a blank line
