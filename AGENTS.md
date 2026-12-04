@@ -27,8 +27,10 @@ rules. When in doubt, leave it out and ask the owner.
   appears only when it is needed, together with the reason for it.
 - Run `tessl plugin lint` after every change to the manifest or the content
   directories, and fix what it reports.
-- Bump `version` in the manifest following semantic versioning and add a
-  matching entry to `CHANGELOG.md` in the same change.
+- Versioning: every change to the package increments only the last number
+  of `version` in the manifest (0.1.1, 0.1.2, 0.1.3, ...). Never bump the
+  minor or major number unless the owner says so explicitly. Add a matching
+  entry to `CHANGELOG.md` in the same change.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`,
   `chore:`, ...).
 - Never publish to the Tessl registry, push, or create remotes unless the
