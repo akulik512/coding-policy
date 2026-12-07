@@ -1,0 +1,26 @@
+---
+alwaysApply: true
+---
+
+# Simplicity
+
+## KISS and YAGNI
+
+- Solve today’s need and scope lessons to observed failures.
+- Add no option, flag, schema version, fallback or extension without a current caller or observed failure.
+- Add no abstraction for one caller or setting for one value.
+- Prefer deletion. Remove what the change leaves unused.
+
+## Implementation
+
+- State the problem and smallest solution in conversation or PR.
+- Before correcting the same area again, restate the problem in the requester’s words and name the simplest feasible approach.
+- Try instructions, agent action, platform behavior or deletion before automation.
+- Prefer a smaller remedy when it meets the same requirement. Keep unrelated defects separate instead of expanding the change to fix them.
+- Name the simpler options’ gaps. Justify machinery with requirements, platform gaps, maintenance and failure likelihood and impact.
+- Keep justification brief. Add no approval gate.
+
+## Review
+
+- Flag machinery that has no current need and name the smallest remedy.
+- Consider deletion or narrowing before adding safeguards.

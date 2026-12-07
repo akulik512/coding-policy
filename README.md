@@ -2,7 +2,7 @@
 
 A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding agents.
 
-**Status:** 0.1.4, not yet published to the Tessl registry.
+**Status:** 0.1.5.
 
 ## Contents
 
@@ -10,6 +10,10 @@ A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding age
 |------|------|---------|
 | Rule | `rules/commit-conventions.md` | Commit message style, one change per commit, no AI attribution, PR conventions |
 | Rule | `rules/boy-scout.md` | Leave the codebase better than you found it; fix or record what you notice |
+| Rule | `rules/simplicity.md` | KISS and YAGNI: solve today's need, nothing without a current caller |
+| Rule | `rules/verify-before-done.md` | Done means a shown passing run, reported faithfully |
+| Rule | `rules/testing-standards.md` | Coverage, outcome assertions, deterministic and independent tests |
+| Rule | `rules/error-handling.md` | Specific exceptions, no silent failures, actionable messages |
 
 ## Scope
 
@@ -21,8 +25,6 @@ Spring, or one service's conventions) does **not** belong here. It lives in
 that project itself: in its `AGENTS.md` and its local rules.
 
 ## Installation
-
-Once the package is published:
 
 ```sh
 tessl install akulik512/coding-policy

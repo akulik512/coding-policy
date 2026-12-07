@@ -4,6 +4,19 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.5] - 2026-12-07
+
+### Added
+
+- Rule `rules/simplicity.md`: KISS and YAGNI; add nothing without a current
+  caller or an observed failure.
+- Rule `rules/verify-before-done.md`: a task is done only with a shown passing
+  run; report results faithfully.
+- Rule `rules/testing-standards.md`: coverage, outcome-based assertions,
+  determinism and test independence.
+- Rule `rules/error-handling.md`: specific exceptions, no silent failures,
+  actionable messages, no secrets in logs.
+
 ## [0.1.4] - 2026-12-04
 
 ### Changed
