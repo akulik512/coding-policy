@@ -2,19 +2,19 @@
 
 A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding agents.
 
-**Status:** 0.1.6.
+**Status:** 0.1.7.
 
 ## Contents
 
 | Type | Name | Purpose |
 |------|------|---------|
-| Rule | `rules/commit-conventions.md` | Commit message style, one change per commit, no AI attribution, PR conventions |
-| Rule | `rules/required-read.md` | A rule's Required Read reference binds as part of the rule |
-| Rule | `rules/boy-scout.md` | Fix in-task defects; mention unrelated findings once instead of expanding the task |
-| Rule | `rules/simplicity.md` | KISS and YAGNI: solve today's need, nothing without a current caller |
-| Rule | `rules/verify-before-done.md` | Done means a shown passing run, reported faithfully |
-| Rule | `rules/testing-standards.md` | Coverage, outcome assertions, deterministic and independent tests |
-| Rule | `rules/error-handling.md` | Specific exceptions, no silent failures, actionable messages |
+| Rule | `rules/git/commit-conventions.md` | Commit message style, one change per commit, no AI attribution, PR conventions |
+| Rule | `rules/agent/required-read.md` | A rule's Required Read reference binds as part of the rule |
+| Rule | `rules/code/boy-scout.md` | Fix in-task defects; mention unrelated findings once instead of expanding the task |
+| Rule | `rules/code/simplicity.md` | KISS and YAGNI: solve today's need, nothing without a current caller |
+| Rule | `rules/agent/verify-before-done.md` | Done means a shown passing run, reported faithfully |
+| Rule | `rules/code/testing-standards.md` | Coverage, outcome assertions, deterministic and independent tests |
+| Rule | `rules/code/error-handling.md` | Specific exceptions, no silent failures, actionable messages |
 | Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
 
 ## Scope
@@ -38,13 +38,16 @@ Some rules are short routers. Their `Required Read` section names a reference
 in `skills/coding-contracts/references/<rule>.md`, which holds the full
 contract and its exceptions. The agent reads it only when the task triggers
 it, so the references do not take context in every session.
-`rules/required-read.md` makes such a reference binding.
+`rules/agent/required-read.md` makes such a reference binding.
 
 ## Structure
 
 ```text
 .tessl-plugin/plugin.json   Package manifest: name, version, description, visibility, content
 rules/                      Rules: Markdown files loaded into the agent's context
+  code/                     How to write code: tests, errors, simplicity
+  git/                      Commits, branches, pull requests
+  agent/                    How the agent works and reports
 skills/                     Skills: one directory per skill, each with a SKILL.md
 hooks/                      Hook scripts, referenced from the manifest's "hooks" field
 AGENTS.md                   Instructions for agents working on this repository

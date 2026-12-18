@@ -4,6 +4,14 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.7] - 2026-12-18
+
+### Changed
+
+- Rules are grouped into category folders: `rules/code/`, `rules/git/` and
+  `rules/agent/`. Rule content and loading are unchanged; cross-references
+  between rules point to the new paths.
+
 ## [0.1.6] - 2026-12-18
 
 ### Added

@@ -16,8 +16,8 @@ Process steps in order. Do not skip ahead.
 
 ## Step 1 — Read the Applicable Contract
 
-Read what each triggering `rules/<rule-name>.md` names before the affected
-action. Follow `rules/required-read.md` for section and whole-reference reads.
+Read what each triggering rule's Required Read section names before the affected
+action. Follow `rules/agent/required-read.md` for section and whole-reference reads.
 The coding contracts live at:
 
 ```text
