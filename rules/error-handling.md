@@ -4,20 +4,15 @@ alwaysApply: true
 
 # Error Handling
 
-## Exceptions
+## Required Read
 
-- Catch specific exception types, never a bare catch-all
-- A catch-all belongs only at the outermost process boundary, and it never traps interrupts
-- Let unexpected exceptions propagate
-- Never silently suppress a failure
+- Before handling errors, choosing fallbacks, writing or reviewing logging, exception handlers, shell failure paths or process boundaries, or relying on any exception to this rule, read `skills/coding-contracts/references/error-handling.md` in full.
 
-## Shell Scripts
+## Boundary
 
-- Open every shell script with `set -euo pipefail`
-- No `|| true` or `2>/dev/null` standing in for a handler; check the exit code explicitly
-
-## Messages and Logging
-
-- Error messages say what to do, not just what went wrong
-- Log enough context to diagnose without reproducing: inputs, relevant state, error details
-- Never log secrets, tokens, passwords or credentials, not even at DEBUG
+- Catch specific exceptions.
+- Use catch-all only at an authorized outer boundary.
+- Shell scripts use set -euo pipefail unless the full contract permits otherwise.
+- Never silently suppress failures.
+- Never log secrets.
+- Emit actionable diagnostics.

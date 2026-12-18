@@ -2,18 +2,20 @@
 
 A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding agents.
 
-**Status:** 0.1.5.
+**Status:** 0.1.6.
 
 ## Contents
 
 | Type | Name | Purpose |
 |------|------|---------|
 | Rule | `rules/commit-conventions.md` | Commit message style, one change per commit, no AI attribution, PR conventions |
-| Rule | `rules/boy-scout.md` | Leave the codebase better than you found it; fix or record what you notice |
+| Rule | `rules/required-read.md` | A rule's Required Read reference binds as part of the rule |
+| Rule | `rules/boy-scout.md` | Fix in-task defects; mention unrelated findings once instead of expanding the task |
 | Rule | `rules/simplicity.md` | KISS and YAGNI: solve today's need, nothing without a current caller |
 | Rule | `rules/verify-before-done.md` | Done means a shown passing run, reported faithfully |
 | Rule | `rules/testing-standards.md` | Coverage, outcome assertions, deterministic and independent tests |
 | Rule | `rules/error-handling.md` | Specific exceptions, no silent failures, actionable messages |
+| Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
 
 ## Scope
 
@@ -29,6 +31,14 @@ that project itself: in its `AGENTS.md` and its local rules.
 ```sh
 tessl install akulik512/coding-policy
 ```
+
+## Rules and references
+
+Some rules are short routers. Their `Required Read` section names a reference
+in `skills/coding-contracts/references/<rule>.md`, which holds the full
+contract and its exceptions. The agent reads it only when the task triggers
+it, so the references do not take context in every session.
+`rules/required-read.md` makes such a reference binding.
 
 ## Structure
 

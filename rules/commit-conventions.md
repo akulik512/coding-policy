@@ -34,4 +34,3 @@ alwaysApply: true
 - PR title follows `<type>(<scope>): <imperative summary>` format
 - Add a changelog entry for user-visible changes
 - Keep PRs focused — large PRs are hard to review and risky to merge
-- Focus governs the shape of the bundle; `rules/boy-scout.md` governs what you may not walk away from

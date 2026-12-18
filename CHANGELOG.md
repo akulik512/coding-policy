@@ -4,6 +4,27 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.6] - 2026-12-18
+
+### Added
+
+- Skill `skills/coding-contracts` with references for `testing-standards` and
+  `error-handling`: the full contracts, including their narrow exceptions.
+- Rule `rules/required-read.md`: a reference named in a rule's Required Read
+  section binds as part of the rule.
+
+### Changed
+
+- `rules/testing-standards.md` and `rules/error-handling.md` are now short
+  routers that name which reference sections to read for which task.
+- `rules/boy-scout.md` rewritten: fix defects within the task; mention
+  unrelated findings once instead of expanding the task.
+
+### Removed
+
+- `rules/commit-conventions.md`: the line contrasting PR focus with
+  `boy-scout`, which no longer applies.
+
 ## [0.1.5] - 2026-12-07
 
 ### Added

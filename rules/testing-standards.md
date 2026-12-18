@@ -4,23 +4,23 @@ alwaysApply: true
 
 # Testing Standards
 
+## Required Read
+
+- Read the named sections of `skills/coding-contracts/references/testing-standards.md` before acting.
+- Adding shipped modules or deciding coverage → `Scope` and `Coverage`.
+- Authoring, changing or reviewing tests → `Assertions`, `Determinism`, `Fixtures` and `Independence`.
+- Diagnosing flaky tests → `Determinism` and `Independence`.
+- Relying on an instrument-tree exemption → `Scope`.
+- Relying on another testing exception → its named carve-out.
+
 ## Coverage
 
-- Test every shipped module; no untested code ships
-- Follow the project's test file naming convention
+- Test every shipped module unless a binding carve-out applies.
+- Follow the project's test file naming convention.
 
-## Assertions
+## Test Behavior
 
-- Assert outcomes, not implementation details
-- If an internal refactor breaks a test, the test was testing the wrong thing
-
-## Determinism
-
-- Use fixed test data; never let runtime randomness shape the inputs
-- Never depend on the real clock: inject or freeze "now"
-- Flaky tests are bugs: find the root cause, never retry and hope
-
-## Independence
-
-- Each test runs on its own: no shared mutable state, and order must not matter
-- Clean up after the test: temporary files, database state, mocks
+- Assert outcomes, not implementation details.
+- Use fixed inputs outside binding carve-outs.
+- Control time-dependent inputs outside binding carve-outs.
+- Keep tests independent of order and shared mutable state.
