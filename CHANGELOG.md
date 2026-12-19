@@ -4,6 +4,17 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.9] - 2026-12-19
+
+### Added
+
+- Rule `rules/git/sync-before-work.md`: fetch before starting repository
+  work, start from the fetched remote default or the ref the task names,
+  and do not call a ref current without a verified fetch.
+- Rule `rules/agent/external-repo-contributions.md`: in repositories the
+  operator does not own, file nothing, comment on nothing and react to
+  nothing without explicit permission naming the repository and action.
+
 ## [0.1.8] - 2026-12-19
 
 ### Added

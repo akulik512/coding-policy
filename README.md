@@ -2,18 +2,20 @@
 
 A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding agents.
 
-**Status:** 0.1.8.
+**Status:** 0.1.9.
 
 ## Contents
 
 | Type | Name | Purpose |
 |------|------|---------|
 | Rule | `rules/git/commit-conventions.md` | Commit message style, one change per commit, no AI attribution, PR conventions |
+| Rule | `rules/git/sync-before-work.md` | Fetch first and start from the current remote default or the ref the task names |
 | Rule | `rules/agent/required-read.md` | A rule's Required Read reference binds as part of the rule |
 | Rule | `rules/code/boy-scout.md` | Fix in-task defects; mention unrelated findings once instead of expanding the task |
 | Rule | `rules/code/simplicity.md` | KISS and YAGNI: solve today's need, nothing without a current caller |
 | Rule | `rules/agent/verify-before-done.md` | Done means a shown passing run, reported faithfully |
 | Rule | `rules/agent/response-clarity.md` | Lead with the answer, show the outcome, report errors plainly, confirm destructive actions |
+| Rule | `rules/agent/external-repo-contributions.md` | No issues, PRs, comments or reactions in repositories you do not own without explicit permission |
 | Rule | `rules/code/testing-standards.md` | Coverage, outcome assertions, deterministic and independent tests |
 | Rule | `rules/code/error-handling.md` | Specific exceptions, no silent failures, actionable messages |
 | Rule | `rules/code/no-secrets.md` | No committed or logged secrets; `.env.example`; pre-commit secret scan |
