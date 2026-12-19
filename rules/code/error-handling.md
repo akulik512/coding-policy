@@ -6,7 +6,7 @@ alwaysApply: true
 
 ## Required Read
 
-- Before handling errors, choosing fallbacks, writing or reviewing logging, exception handlers, shell failure paths or process boundaries, or relying on any exception to this rule, read `skills/coding-contracts/references/error-handling.md` in full.
+- Before handling errors, choosing fallbacks, writing or reviewing logging, exception handlers, shell failure paths or process boundaries, or relying on any exception to this rule, read `skills/coding-contracts/references/code/error-handling.md` in full.
 
 ## Boundary
 

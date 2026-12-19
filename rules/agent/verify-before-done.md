@@ -38,4 +38,4 @@ description: Done means a shown passing run — execute the thing, show the outp
 
 ## Relationship to Other Rules
 
-- `rules/testing-standards.md` governs the tests that serve as proof
+- `rules/code/testing-standards.md` governs the tests that serve as proof

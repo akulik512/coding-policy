@@ -17,7 +17,18 @@ rules. When in doubt, leave it out and ask the owner.
 - `.tessl-plugin/plugin.json`: the manifest. Use only fields documented in the
   Tessl configuration reference (https://docs.tessl.io/reference/configuration).
   Do not invent fields.
-- `rules/`: one Markdown file per rule, listed in the manifest's `rules`.
+- `rules/<category>/`: one Markdown file per rule, listed in the manifest's
+  `rules`. Categories only group files for people; agents load rules the same
+  way regardless of folder.
+  - `code/`: how to write code (tests, errors, simplicity, cleanup).
+  - `git/`: commits, branches and pull requests.
+  - `agent/`: how the agent works and reports, and rules that make other
+    rules binding.
+  Add a category only when a rule does not fit an existing one. Rule file
+  names stay unique across categories: `RULES.md` headings use the bare name.
+- `skills/coding-contracts/references/<category>/<rule>.md`: the full
+  contract behind a rule's Required Read section. A reference sits in the
+  same category folder and has the same file name as its rule.
 - `skills/<name>/SKILL.md`: one directory per skill, listed in `skills`.
 - `hooks/`: hook scripts, wired through the manifest's `hooks` field.
 

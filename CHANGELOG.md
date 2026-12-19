@@ -4,6 +4,26 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.7] - 2026-12-19
+
+### Added
+
+- Rule `rules/code/no-secrets.md`: never commit or log secrets, read them
+  from the environment, document variables in `.env.example`, scan for
+  secrets before commit.
+- Rule `rules/code/code-formatting.md`: let the project's formatter and
+  linter decide style, run format and lint checks before tests, keep
+  formatting in its own commit.
+
+### Changed
+
+- Rules are grouped into category folders: `rules/code/`, `rules/git/` and
+  `rules/agent/`. Rule content and loading are unchanged; cross-references
+  between rules point to the new paths.
+- References follow the same layout: they move to
+  `skills/coding-contracts/references/code/`, and the Required Read paths in
+  `testing-standards` and `error-handling` point there.
+
 ## [0.1.6] - 2026-12-18
 
 ### Added
