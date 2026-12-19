@@ -4,6 +4,14 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.8] - 2026-12-19
+
+### Added
+
+- Rule `rules/agent/response-clarity.md`: lead replies with the answer,
+  state the outcome and how it was verified, report errors plainly, and
+  confirm destructive or irreversible actions first.
+
 ## [0.1.7] - 2026-12-19
 
 ### Added
