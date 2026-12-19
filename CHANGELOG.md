@@ -4,6 +4,14 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.11] - 2026-12-19
+
+### Added
+
+- Rule `rules/code/file-hygiene.md`: `.gitignore`, no reproducible output
+  in git, lock files committed, results on stdout and diagnostics on
+  stderr, exit codes, and safe reruns.
+
 ## [0.1.10] - 2026-12-19
 
 ### Changed

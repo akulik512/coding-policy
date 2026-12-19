@@ -2,7 +2,7 @@
 
 A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding agents.
 
-**Status:** 0.1.10.
+**Status:** 0.1.11.
 
 ## Contents
 
@@ -20,6 +20,7 @@ A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding age
 | Rule | `rules/code/error-handling.md` | Specific exceptions, no silent failures, actionable messages |
 | Rule | `rules/code/no-secrets.md` | No committed or logged secrets; `.env.example`; pre-commit secret scan |
 | Rule | `rules/code/code-formatting.md` | Use the project's formatter and linter; formatting in its own commit |
+| Rule | `rules/code/file-hygiene.md` | `.gitignore`, no generated files in git, lock files committed, stdout/stderr and exit codes |
 | Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
 
 ## Scope
