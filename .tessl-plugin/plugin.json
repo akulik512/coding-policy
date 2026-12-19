@@ -11,6 +11,7 @@
     "./rules/code/simplicity.md",
     "./rules/agent/verify-before-done.md",
     "./rules/agent/response-clarity.md",
+    "./rules/agent/external-repo-contributions.md",
     "./rules/code/testing-standards.md",
     "./rules/code/error-handling.md",
     "./rules/code/no-secrets.md",
