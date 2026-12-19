@@ -4,6 +4,17 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.10] - 2026-12-19
+
+### Changed
+
+- `skills/coding-contracts/SKILL.md`, following the registry quality review:
+  - the description triggers on a checkable condition, a rule naming a
+    contract, and covers more ways users ask for tests, error handling and
+    logging;
+  - the body lists the shipped contracts and notes that
+    `rules/agent/required-read.md` ships in this plugin.
+
 ## [0.1.9] - 2026-12-19
 
 ### Added
