@@ -6,7 +6,7 @@ alwaysApply: true
 
 ## Required Read
 
-- Read the named sections of `skills/coding-contracts/references/testing-standards.md` before acting.
+- Read the named sections of `skills/coding-contracts/references/code/testing-standards.md` before acting.
 - Adding shipped modules or deciding coverage → `Scope` and `Coverage`.
 - Authoring, changing or reviewing tests → `Assertions`, `Determinism`, `Fixtures` and `Independence`.
 - Diagnosing flaky tests → `Determinism` and `Independence`.

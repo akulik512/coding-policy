@@ -21,7 +21,7 @@ action. Follow `rules/agent/required-read.md` for section and whole-reference re
 The coding contracts live at:
 
 ```text
-skills/coding-contracts/references/<rule-name>.md
+skills/coding-contracts/references/<category>/<rule-name>.md
 ```
 
 Resolve paths within this installed plugin, or this repository when maintaining it.

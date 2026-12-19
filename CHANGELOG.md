@@ -11,6 +11,9 @@ and the package uses [Semantic Versioning](https://semver.org/).
 - Rules are grouped into category folders: `rules/code/`, `rules/git/` and
   `rules/agent/`. Rule content and loading are unchanged; cross-references
   between rules point to the new paths.
+- References follow the same layout: they move to
+  `skills/coding-contracts/references/code/`, and the Required Read paths in
+  `testing-standards` and `error-handling` point there.
 
 ## [0.1.6] - 2026-12-18
 

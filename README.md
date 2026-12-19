@@ -35,7 +35,7 @@ tessl install akulik512/coding-policy
 ## Rules and references
 
 Some rules are short routers. Their `Required Read` section names a reference
-in `skills/coding-contracts/references/<rule>.md`, which holds the full
+in `skills/coding-contracts/references/<category>/<rule>.md`, which holds the full
 contract and its exceptions. The agent reads it only when the task triggers
 it, so the references do not take context in every session.
 `rules/agent/required-read.md` makes such a reference binding.
