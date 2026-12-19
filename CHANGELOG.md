@@ -4,7 +4,16 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
-## [0.1.7] - 2026-12-18
+## [0.1.7] - 2026-12-19
+
+### Added
+
+- Rule `rules/code/no-secrets.md`: never commit or log secrets, read them
+  from the environment, document variables in `.env.example`, scan for
+  secrets before commit.
+- Rule `rules/code/code-formatting.md`: let the project's formatter and
+  linter decide style, run format and lint checks before tests, keep
+  formatting in its own commit.
 
 ### Changed
 

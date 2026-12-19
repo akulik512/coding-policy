@@ -15,6 +15,8 @@ A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding age
 | Rule | `rules/agent/verify-before-done.md` | Done means a shown passing run, reported faithfully |
 | Rule | `rules/code/testing-standards.md` | Coverage, outcome assertions, deterministic and independent tests |
 | Rule | `rules/code/error-handling.md` | Specific exceptions, no silent failures, actionable messages |
+| Rule | `rules/code/no-secrets.md` | No committed or logged secrets; `.env.example`; pre-commit secret scan |
+| Rule | `rules/code/code-formatting.md` | Use the project's formatter and linter; formatting in its own commit |
 | Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
 
 ## Scope

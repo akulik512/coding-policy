@@ -10,7 +10,9 @@
     "./rules/code/simplicity.md",
     "./rules/agent/verify-before-done.md",
     "./rules/code/testing-standards.md",
-    "./rules/code/error-handling.md"
+    "./rules/code/error-handling.md",
+    "./rules/code/no-secrets.md",
+    "./rules/code/code-formatting.md"
   ],
   "skills": [
     "./skills/coding-contracts"
