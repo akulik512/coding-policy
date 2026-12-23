@@ -4,6 +4,17 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.13] - 2026-12-23
+
+### Added
+
+- Rule `rules/code/language-diagnostics.md`: use the project's language
+  server while working, fix each finding or suppress it inline with a stated
+  cause, never silence a whole file, and gate CI at zero findings with the
+  same engine in batch mode. Its contract
+  `references/code/language-diagnostics.md` covers module resolution and
+  adopting the gate on a tree that was never checked.
+
 ## [0.1.12] - 2026-12-23
 
 ### Added
