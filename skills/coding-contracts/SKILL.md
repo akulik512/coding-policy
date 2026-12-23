@@ -21,7 +21,7 @@ Process steps in order. Do not skip ahead.
 ## Step 1 — Read the Applicable Contract
 
 Read what each triggering rule's Required Read section names before the affected
-action. Follow `rules/agent/required-read.md`, a rule shipped in this plugin, for
+action. Follow the `required-read` rule, shipped in this package, for
 section and whole-reference reads. The coding contracts live at:
 
 ```text
@@ -32,11 +32,11 @@ Current contracts:
 
 | Rule | Contract |
 |---|---|
-| `rules/code/testing-standards.md` | `references/code/testing-standards.md` |
-| `rules/code/error-handling.md` | `references/code/error-handling.md` |
-| `rules/code/dependency-management.md` | `references/code/dependency-management.md` |
+| `testing-standards` | `references/code/testing-standards.md` |
+| `error-handling` | `references/code/error-handling.md` |
+| `dependency-management` | `references/code/dependency-management.md` |
 
-Resolve paths within this installed plugin, or this repository when maintaining it.
+Resolve paths within this installed skill, or this repository when maintaining it.
 Load additional references only when their own rule triggers apply.
 
 This read grants no authority or exemption. Resume the original task under

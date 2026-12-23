@@ -14,13 +14,19 @@ and the package uses [Semantic Versioning](https://semver.org/).
   full sections and the carve-outs with their preconditions.
 - Rule `rules/agent/hook-action-reporting.md`: how to report session-start
   hook findings; never rewrite pins in response to them.
-- Hook `hooks/session-start.sh`, wired as a Claude Code `SessionStart`
-  native hook. It runs `hooks/check-tessl-latest.sh`, which runs
-  `tessl update --yes` in a project with a `tessl.json`, reports every
-  `akulik512/*` dependency's version and flags any not at `latest`. A
-  dependency installed from a source (`"source": "file:..."`) has no version
-  and is not flagged. Needs `jq` and the Tessl CLI.
-- `tests/hooks/`: tests for both hooks. Not published.
+
+### Changed
+
+- The package moves from Tessl to ACR. The manifest is now
+  `agent-plugin.yaml`; `.tessl-plugin/plugin.json` is removed. Install with
+  `acr install akulik512/coding-policy`, validate with `acr validate .`,
+  release with a `vX.Y.Z` tag and `acr publish`.
+- The Tessl session-start hooks (`check-tessl-latest`) and their tests are
+  removed. ACR installs its own session-start freshness hook in the project,
+  which updates packages that track the latest release.
+- Rules name other rules by ID (`commit-conventions`, `testing-standards`,
+  `required-read`) instead of a `rules/...` path: ACR merges rules into the
+  agent's instruction file, so those paths do not exist in a project.
 
 ## [0.1.11] - 2026-12-19
 

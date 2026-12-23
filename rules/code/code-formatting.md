@@ -15,7 +15,7 @@ alwaysApply: true
 
 ## Separate Changes
 
-- Separate formatting commits under `rules/git/commit-conventions.md` One Change Per Commit.
+- Separate formatting commits under the `commit-conventions` rule, One Change Per Commit.
 
 ## Basics
 
