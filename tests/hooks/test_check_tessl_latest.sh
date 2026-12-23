@@ -24,6 +24,8 @@
 #                          exit 0.
 #  11. unparseable state -> same label from invalid JSON in the state file, no
 #                          chmod needed so it runs as root too.
+#  12. source install   -> a dep with "source" and no "version" is not a pin:
+#                          no NOTE, exit 0.
 #
 # The harness drops `set -e` to aggregate results, so every fixture-setup command
 # is checked explicitly and aborts with a fatal diagnostic on failure
@@ -193,6 +195,15 @@ STUB
   if [[ $RC -eq 0 ]] && printf '%s' "$err11" | grep "could not parse" >/dev/null \
      && has "version unknown" && ! has "install pending"; then
     pass; else fail "unparseable state file: expected parse warning + 'version unknown' label, got RC=$RC err=$err11 OUT=$OUT"; fi
+
+  # 12. source install: "source": "file:..." and no "version" -> versions status,
+  #     but no NOTE, since there is no version specifier to float.
+  local m12="$TMP/m12.json" s12="$TMP/s12"
+  printf '{"dependencies":{"akulik512/coding-policy":{"source":"file:../coding-policy"}}}\n' > "$m12" || die "write m12 failed"
+  seed_pkg "$s12" "akulik512/coding-policy" "0.1.12"
+  run "$m12" "$s12"
+  if [[ $RC -eq 0 ]] && has "Session-start status" && has "0.1.12" && ! has "NOTE:"; then
+    pass; else fail "source install: expected a versions status without a pin NOTE, got RC=$RC OUT=$OUT"; fi
 
   echo "─────────────────────────────────────────────" >&2
   if [[ $FAIL -gt 0 ]]; then echo "FAILED: ${FAIL} failed, ${PASS} passed" >&2; exit 1; fi

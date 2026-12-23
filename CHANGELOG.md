@@ -17,8 +17,9 @@ and the package uses [Semantic Versioning](https://semver.org/).
 - Hook `hooks/session-start.sh`, wired as a Claude Code `SessionStart`
   native hook. It runs `hooks/check-tessl-latest.sh`, which runs
   `tessl update --yes` in a project with a `tessl.json`, reports every
-  `akulik512/*` dependency's version and flags any not at `latest`. Needs
-  `jq` and the Tessl CLI.
+  `akulik512/*` dependency's version and flags any not at `latest`. A
+  dependency installed from a source (`"source": "file:..."`) has no version
+  and is not flagged. Needs `jq` and the Tessl CLI.
 - `tests/hooks/`: tests for both hooks. Not published.
 
 ## [0.1.11] - 2026-12-19

@@ -80,13 +80,15 @@ main() {
   fi
 
   # Collect akulik512/* deps as "<name>\t<specifier>" lines, sorted by name for a
-  # deterministic status (akulik512/coding-policy is pinned first below). A parse
+  # deterministic status (akulik512/coding-policy is pinned first below). A dep
+  # installed from a source (e.g. "source": "file:../plugin") has no version
+  # specifier: its specifier reads "source:<source>", which is not a pin. A parse
   # failure is surfaced, not swallowed as "no deps".
   local deps_raw
   if ! deps_raw="$(jq -r '
       (.dependencies // {} | to_entries | sort_by(.key)[])
       | select(.key | startswith("akulik512/"))
-      | "\(.key)\t\(.value.version // "")"' "$manifest" 2>/dev/null)"; then
+      | "\(.key)\t\(.value.version // (if .value.source then "source:\(.value.source)" else "" end))"' "$manifest" 2>/dev/null)"; then
     warn "could not parse ${manifest} — pin check unavailable. Check that the manifest is valid Tessl JSON."
     jq -n --arg c "Session-start status — versions: unavailable — could not parse ${manifest}. Managed pins could not be checked. Check that the manifest is valid Tessl JSON." '{additionalContext: $c}' \
       || warn "could not emit the versions status as JSON — skipping"
@@ -165,7 +167,8 @@ main() {
       seg="${names[idx]} ${b} → ${a} (updated)"
     fi
     segments+=("$seg")
-    if [[ "${specs[idx]}" != "latest" ]]; then pinned+=("${names[idx]}@${specs[idx]}"); fi
+    # "latest" floats and a source install has no version to float: neither is a pin.
+    if [[ "${specs[idx]}" != "latest" && "${specs[idx]}" != source:* ]]; then pinned+=("${names[idx]}@${specs[idx]}"); fi
   done
 
   # Assemble the status line, marker first.
