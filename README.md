@@ -22,7 +22,7 @@ An [ACR](https://context.supply/) package of rules and skills for AI coding agen
 | Rule | `rules/code/code-formatting.md` | Use the project's formatter and linter; formatting in its own commit |
 | Rule | `rules/code/file-hygiene.md` | `.gitignore`, no generated files in git, lock files committed, stdout/stderr and exit codes |
 | Rule | `rules/code/dependency-management.md` | Stdlib first, declare and pin dependencies, renewal for every pin, no vendoring; carve-outs in the contract |
-| Rule | `rules/agent/hook-action-reporting.md` | How to report session-start hook findings; never rewrite pins in response |
+| Rule | `rules/agent/hook-action-reporting.md` | How to report ACR's session-start freshness findings; never change pins in response |
 | Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
 
 ## Scope

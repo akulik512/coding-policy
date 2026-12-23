@@ -11,9 +11,12 @@ and the package uses [Semantic Versioning](https://semver.org/).
 - Rule `rules/code/dependency-management.md`: prefer the standard library,
   declare and pin every dependency, give each pin a renewal mechanism, never
   vendor. Its contract `references/code/dependency-management.md` holds the
-  full sections and the carve-outs with their preconditions.
-- Rule `rules/agent/hook-action-reporting.md`: how to report session-start
-  hook findings; never rewrite pins in response to them.
+  full sections and the carve-outs with their preconditions. Its
+  runtime-managed carve-out covers a consumer's ACR `agents.yaml`, where
+  `akulik512/*` packages track `latest`.
+- Rule `rules/agent/hook-action-reporting.md`: how to report what ACR's
+  session-start freshness hook found; never pin, hold, resume or update
+  dependencies in response.
 
 ### Changed
 

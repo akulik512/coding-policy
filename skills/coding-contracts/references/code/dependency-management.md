@@ -25,7 +25,7 @@
 - Automate it where a scanner supports the ecosystem: a committed Dependabot or Renovate config
 - Where no scanner tracks the pin — a version baked into a script or action step, a pinned model version behind a bounded classification — document the renewal cadence beside the pin
 - A version bump is its own focused change, never bundled with feature work
-- Formatter and linter bumps especially (see `rules/git/commit-conventions.md` One Change Per Commit)
+- Formatter and linter bumps especially (see the `commit-conventions` rule, One Change Per Commit)
 - Match a stale pin locally to ship the current task; bump it in a separate change
 
 ## Runtime-Managed Manifest Carve-Out
@@ -34,19 +34,19 @@
 - Applies when a tool produces the resolved-version state at runtime and gitignores it, in either shape:
   - the tool rewrites the manifest in place
   - the manifest holds a stable floating specifier and the tool resolves it into a separate gitignored resolved state
-- The manifest may use a floating-but-explicit specifier (e.g., `"version": "latest"`) and skip the lock file
+- The manifest may use a floating-but-explicit specifier (e.g., `requested: latest`) and skip the lock file
 - Preconditions (each covered manifest, all required):
   1. Project policy or dependency documentation names the carve-out and every covered manifest
 - Every other manifest in the repo still pins
 
-### Authority of Record — consumer `tessl.json`
+### Authority of Record — consumer `agents.yaml`
 
-- Covered manifest: a consumer project's `tessl.json`
-- tessl writes its resolved state into the gitignored `.tessl/`
-- `akulik512/*`-owned dependencies use the `latest` specifier
-- Deterministic check: the plugin-shipped `hooks/check-tessl-latest.sh` `SessionStart` hook, which runs `tessl update --yes` and flags any `akulik512/*` dependency not at `latest`
-- The consumer project sets `latest` and gitignores `.tessl/`
-- Third-party dependencies (`tessl-labs/*`, `tessl/npm-*`) pin normally and stay out of scope
+- Covered manifest: a consumer project's ACR `agents.yaml`
+- With `freshness: install`, ACR resolves it into `.agents/registry.lock`, which `.agents/.gitignore` keeps out of git
+- `akulik512/*`-owned dependencies are installed without a version (`acr install akulik512/<package>`), which records `requested: latest`
+- Deterministic check: ACR's session-start freshness hook, which `acr install` adds under `freshness: install`; it updates `latest` dependencies at most once a day and never advances a pin
+- The consumer project keeps `freshness: install` and commits `agents.yaml` and `.agents/.gitignore`
+- Other ACR dependencies pin (`acr install owner/repo@vX.Y.Z`) and stay out of scope; a project that pins them uses `freshness: outdated` and commits the lock
 
 ## Adversarial-Freshness Dependency Carve-Out
 
@@ -107,8 +107,7 @@
 
 - Don't copy library source code into the repo
 - Use the language's package manager to install dependencies
-- Tessl plugins count as dependencies — never vendor them. Install via `tessl install` at runtime; don't commit plugin content (e.g., `.tessl/plugins/<workspace>/<plugin>/...`) into the consumer repo
-- Install Tessl plugins to a non-workspace path for CI agents
+- ACR packages count as dependencies — never vendor them. Install via `acr install`; don't commit what ACR realizes into the consumer repo (`acr__*` files under agent directories, `acr:begin` … `acr:end` blocks in instruction files)
 - Governs this repository's own dependencies and the content this repository commits — never a product's documented runtime behavior toward a user's project
 - Product code that copies third-party content into a user's project by documented design (e.g., a migration bridge, an offline mirror, a fallback the product installs and later removes) is out of scope
 - Reviewing that copying is a correctness question under the other rules, not a No Vendoring violation
