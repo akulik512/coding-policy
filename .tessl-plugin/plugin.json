@@ -1,6 +1,6 @@
 {
   "name": "akulik512/coding-policy",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Language-agnostic rules, skills and hooks for AI coding agents.",
   "private": false,
   "rules": [
@@ -16,9 +16,25 @@
     "./rules/code/error-handling.md",
     "./rules/code/no-secrets.md",
     "./rules/code/code-formatting.md",
-    "./rules/code/file-hygiene.md"
+    "./rules/code/file-hygiene.md",
+    "./rules/code/dependency-management.md",
+    "./rules/agent/hook-action-reporting.md"
   ],
   "skills": [
     "./skills/coding-contracts"
-  ]
+  ],
+  "nativeHooks": {
+    "claude-code": {
+      "SessionStart": [
+        {
+          "hooks": [
+            {
+              "type": "command",
+              "command": "bash \"${TESSL_PLUGIN_DIR}/hooks/session-start.sh\""
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

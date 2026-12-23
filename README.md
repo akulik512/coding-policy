@@ -2,7 +2,7 @@
 
 A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding agents.
 
-**Status:** 0.1.11.
+**Status:** 0.1.12.
 
 ## Contents
 
@@ -21,6 +21,10 @@ A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding age
 | Rule | `rules/code/no-secrets.md` | No committed or logged secrets; `.env.example`; pre-commit secret scan |
 | Rule | `rules/code/code-formatting.md` | Use the project's formatter and linter; formatting in its own commit |
 | Rule | `rules/code/file-hygiene.md` | `.gitignore`, no generated files in git, lock files committed, stdout/stderr and exit codes |
+| Rule | `rules/code/dependency-management.md` | Stdlib first, declare and pin dependencies, renewal for every pin, no vendoring; carve-outs in the contract |
+| Rule | `rules/agent/hook-action-reporting.md` | How to report session-start hook findings; never rewrite pins in response |
+| Hook | `hooks/session-start.sh` | Claude Code SessionStart: runs `hooks/check-tessl-latest.sh` and delivers its status to the agent |
+| Hook | `hooks/check-tessl-latest.sh` | Runs `tessl update --yes`, reports `akulik512/*` versions and flags any not at `latest`. Needs `jq` and the Tessl CLI |
 | Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
 
 ## Scope
@@ -55,12 +59,19 @@ rules/                      Rules: Markdown files loaded into the agent's contex
   git/                      Commits, branches, pull requests
   agent/                    How the agent works and reports
 skills/                     Skills: one directory per skill, each with a SKILL.md
-hooks/                      Hook scripts, referenced from the manifest's "hooks" field
+hooks/                      Hook scripts, wired through the manifest's "nativeHooks" field
+tests/                      Tests for hook scripts; not published
 AGENTS.md                   Instructions for agents working on this repository
 CHANGELOG.md                Version history
 ```
 
 ## Development
+
+Run the hook tests:
+
+```sh
+for t in tests/hooks/test_*.sh; do bash "$t"; done
+```
 
 Validate the manifest and file structure:
 

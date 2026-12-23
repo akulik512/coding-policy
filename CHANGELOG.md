@@ -4,6 +4,23 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.12] - 2026-12-23
+
+### Added
+
+- Rule `rules/code/dependency-management.md`: prefer the standard library,
+  declare and pin every dependency, give each pin a renewal mechanism, never
+  vendor. Its contract `references/code/dependency-management.md` holds the
+  full sections and the carve-outs with their preconditions.
+- Rule `rules/agent/hook-action-reporting.md`: how to report session-start
+  hook findings; never rewrite pins in response to them.
+- Hook `hooks/session-start.sh`, wired as a Claude Code `SessionStart`
+  native hook. It runs `hooks/check-tessl-latest.sh`, which runs
+  `tessl update --yes` in a project with a `tessl.json`, reports every
+  `akulik512/*` dependency's version and flags any not at `latest`. Needs
+  `jq` and the Tessl CLI.
+- `tests/hooks/`: tests for both hooks. Not published.
+
 ## [0.1.11] - 2026-12-19
 
 ### Added

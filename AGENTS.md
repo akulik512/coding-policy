@@ -30,7 +30,9 @@ rules. When in doubt, leave it out and ask the owner.
   contract behind a rule's Required Read section. A reference sits in the
   same category folder and has the same file name as its rule.
 - `skills/<name>/SKILL.md`: one directory per skill, listed in `skills`.
-- `hooks/`: hook scripts, wired through the manifest's `hooks` field.
+- `hooks/`: hook scripts, wired through the manifest's `hooks` or
+  `nativeHooks` field. Each script has tests in `tests/hooks/`.
+- `tests/`: tests for shipped scripts. Not part of the published package.
 
 ## Working rules
 
