@@ -4,6 +4,33 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.12] - 2026-12-23
+
+### Added
+
+- Rule `rules/code/dependency-management.md`: prefer the standard library,
+  declare and pin every dependency, give each pin a renewal mechanism, never
+  vendor. Its contract `references/code/dependency-management.md` holds the
+  full sections and the carve-outs with their preconditions. Its
+  runtime-managed carve-out covers a consumer's ACR `agents.yaml`, where
+  `akulik512/*` packages track `latest`.
+- Rule `rules/agent/hook-action-reporting.md`: how to report what ACR's
+  session-start freshness hook found; never pin, hold, resume or update
+  dependencies in response.
+
+### Changed
+
+- The package moves from Tessl to ACR. The manifest is now
+  `agent-plugin.yaml`; `.tessl-plugin/plugin.json` is removed. Install with
+  `acr install akulik512/coding-policy`, validate with `acr validate .`,
+  release with a `vX.Y.Z` tag and `acr publish`.
+- The Tessl session-start hooks (`check-tessl-latest`) and their tests are
+  removed. ACR installs its own session-start freshness hook in the project,
+  which updates packages that track the latest release.
+- Rules name other rules by ID (`commit-conventions`, `testing-standards`,
+  `required-read`) instead of a `rules/...` path: ACR merges rules into the
+  agent's instruction file, so those paths do not exist in a project.
+
 ## [0.1.11] - 2026-12-19
 
 ### Added

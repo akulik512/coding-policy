@@ -1,8 +1,8 @@
 # coding-policy
 
-A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding agents.
+An [ACR](https://context.supply/) package of rules and skills for AI coding agents.
 
-**Status:** 0.1.11.
+**Status:** 0.1.12.
 
 ## Contents
 
@@ -21,6 +21,8 @@ A [Tessl](https://tessl.io) package of rules, skills and hooks for AI coding age
 | Rule | `rules/code/no-secrets.md` | No committed or logged secrets; `.env.example`; pre-commit secret scan |
 | Rule | `rules/code/code-formatting.md` | Use the project's formatter and linter; formatting in its own commit |
 | Rule | `rules/code/file-hygiene.md` | `.gitignore`, no generated files in git, lock files committed, stdout/stderr and exit codes |
+| Rule | `rules/code/dependency-management.md` | Stdlib first, declare and pin dependencies, renewal for every pin, no vendoring; carve-outs in the contract |
+| Rule | `rules/agent/hook-action-reporting.md` | How to report ACR's session-start freshness findings; never change pins in response |
 | Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
 
 ## Scope
@@ -35,8 +37,12 @@ that project itself: in its `AGENTS.md` and its local rules.
 ## Installation
 
 ```sh
-tessl install akulik512/coding-policy
+acr install akulik512/coding-policy
 ```
+
+This tracks the latest release: ACR adds a session-start hook to the project
+that updates the package when a newer release appears. To fix a version
+instead, use `acr install akulik512/coding-policy@vX.Y.Z --pin`.
 
 ## Rules and references
 
@@ -44,26 +50,32 @@ Some rules are short routers. Their `Required Read` section names a reference
 in `skills/coding-contracts/references/<category>/<rule>.md`, which holds the full
 contract and its exceptions. The agent reads it only when the task triggers
 it, so the references do not take context in every session.
-`rules/agent/required-read.md` makes such a reference binding.
+The `required-read` rule makes such a reference binding.
 
 ## Structure
 
 ```text
-.tessl-plugin/plugin.json   Package manifest: name, version, description, visibility, content
+agent-plugin.yaml           Package manifest: name, version, description, artifacts
 rules/                      Rules: Markdown files loaded into the agent's context
   code/                     How to write code: tests, errors, simplicity
   git/                      Commits, branches, pull requests
   agent/                    How the agent works and reports
 skills/                     Skills: one directory per skill, each with a SKILL.md
-hooks/                      Hook scripts, referenced from the manifest's "hooks" field
 AGENTS.md                   Instructions for agents working on this repository
 CHANGELOG.md                Version history
 ```
 
 ## Development
 
-Validate the manifest and file structure:
+Validate the manifest and the files it publishes:
 
 ```sh
-tessl plugin lint
+acr validate .
+```
+
+Publish a release from a clean checkout whose `HEAD` carries the tag
+`vX.Y.Z` matching `version` in `agent-plugin.yaml`:
+
+```sh
+acr publish
 ```

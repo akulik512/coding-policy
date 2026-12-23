@@ -1,0 +1,71 @@
+schemaVersion: 1
+name: akulik512/coding-policy
+version: 0.1.12
+description: Language-agnostic rules, skills and hooks for AI coding agents.
+source:
+  repository: https://github.com/akulik512/coding-policy
+artifacts:
+  rules:
+    - id: commit-conventions
+      path: rules/git/commit-conventions.md
+      activation:
+        mode: always
+    - id: sync-before-work
+      path: rules/git/sync-before-work.md
+      activation:
+        mode: always
+    - id: required-read
+      path: rules/agent/required-read.md
+      activation:
+        mode: always
+    - id: boy-scout
+      path: rules/code/boy-scout.md
+      activation:
+        mode: always
+    - id: simplicity
+      path: rules/code/simplicity.md
+      activation:
+        mode: always
+    - id: verify-before-done
+      path: rules/agent/verify-before-done.md
+      activation:
+        mode: always
+    - id: response-clarity
+      path: rules/agent/response-clarity.md
+      activation:
+        mode: always
+    - id: external-repo-contributions
+      path: rules/agent/external-repo-contributions.md
+      activation:
+        mode: always
+    - id: testing-standards
+      path: rules/code/testing-standards.md
+      activation:
+        mode: always
+    - id: error-handling
+      path: rules/code/error-handling.md
+      activation:
+        mode: always
+    - id: no-secrets
+      path: rules/code/no-secrets.md
+      activation:
+        mode: always
+    - id: code-formatting
+      path: rules/code/code-formatting.md
+      activation:
+        mode: always
+    - id: file-hygiene
+      path: rules/code/file-hygiene.md
+      activation:
+        mode: always
+    - id: dependency-management
+      path: rules/code/dependency-management.md
+      activation:
+        mode: always
+    - id: hook-action-reporting
+      path: rules/agent/hook-action-reporting.md
+      activation:
+        mode: always
+  skills:
+    - id: coding-contracts
+      path: skills/coding-contracts
