@@ -4,6 +4,17 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.15] - 2026-12-24
+
+### Added
+
+- Skill `skills/release`: takes finished work from a feature branch to a merged
+  and released PR on GitHub. It runs readiness checks, gets an independent
+  review from a separate reviewer agent (prompt in `references/reviewer.md`),
+  opens the PR, watches CI and reviews, fixes blocking feedback, and stops for
+  the user's explicit approval before it merges and releases through the
+  project's own release path.
+
 ## [0.1.14] - 2026-12-24
 
 ### Added
