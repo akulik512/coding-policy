@@ -28,10 +28,10 @@ Process the steps in order. Do not skip ahead.
 - Start a reviewer as a separate agent with fresh context, such as a subagent. Give it the prompt in `references/reviewer.md`, the base and head commits, and the review round.
 - On round two and later, also give it the previous findings and your disposition of each.
 - If your agent cannot start a separate agent, tell the user and ask how to proceed. A review in your own context is not independent.
-- Read every finding in full. Verify each blocker yourself before acting:
+- Read every finding in full and act on it under the `review-severity` rule:
   - Real blocker → fix it, commit and run the next round.
   - Unsupported blocker → decline it with concrete evidence and run the next round with that evidence.
-  - Advisory → fix it only if it is small and in lines you already changed; otherwise list it in the PR body.
+  - Advisory → fold it in only as that rule allows; list the rest in the PR body.
 - Finish when the reviewer returns `APPROVED`.
 - If the reviewer still blocks a finding you declined, stop and show the user both sides. Do not loop.
 

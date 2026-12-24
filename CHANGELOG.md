@@ -4,6 +4,24 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.17] - 2026-12-24
+
+### Added
+
+- Rule `rules/git/review-severity.md`: label each review finding
+  `[defect]`, `[policy mismatch]` or `[optional hardening]` with evidence,
+  block only substantiated material defects and binding obligations, limit
+  re-reviews to unresolved blockers and changed lines, and read every
+  finding in full before acting. Advisories never require another push,
+  review round or delivery step.
+
+### Changed
+
+- Skill `release`: the reviewer prompt and Step 2 grade and handle findings
+  under `review-severity` instead of repeating its terms.
+- Rules `boy-scout` and `simplicity` point to `review-severity` for
+  advisories and for judging the simplest design.
+
 ## [0.1.16] - 2026-12-24
 
 ### Changed
