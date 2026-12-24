@@ -38,7 +38,9 @@
 - Gate a reviewer workflow on its posted verdict, not the check's color
 - Build and publish runs still gate on `conclusion`
 - Do not promote a reviewer's check to a required branch-protection gate while a fail-open path exists
-- For package releases, the duty extends past merge to each publication: confirm the release exists where consumers install it before reporting it done
+- Watch a PR from push to merge through the `release` skill, Step 4 — never a hand-rolled poll loop
+- The pre-merge watch belongs to the merge decision; a step that does not merge reads a snapshot of PR state instead
+- For package releases, the duty extends past merge to each publication: confirm the release exists where consumers install it before reporting it done, as the `release` skill's Step 6 requires
 
 ## Checks Not Starting
 
