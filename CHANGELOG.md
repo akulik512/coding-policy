@@ -18,7 +18,8 @@ and the package uses [Semantic Versioning](https://semver.org/).
 ### Changed
 
 - Skill `release`: the reviewer prompt and Step 2 grade and handle findings
-  under `review-severity` instead of repeating its terms.
+  under `review-severity` instead of repeating its terms. Step 4 reads PR
+  reviews and comments across all pages with `gh api --paginate`.
 - Rules `boy-scout` and `simplicity` point to `review-severity` for
   advisories and for judging the simplest design.
 
