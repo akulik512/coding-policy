@@ -4,6 +4,18 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.14] - 2026-12-24
+
+### Added
+
+- Rule `rules/git/ci-safety.md`: `<type>/<description>` branch names, no
+  CI-skip markers, PRs for protected branches, CI changes only within the
+  PR's stated scope, never disable or skip failing tests, never bypass a
+  review gate, and watch every push to its required gates. Its contract
+  `references/git/ci-safety.md` adds installing test tools in CI instead of
+  skipping, watching a reviewer by its posted verdict rather than the check's
+  colour, and diagnosing checks that sit queued because of a merge conflict.
+
 ## [0.1.13] - 2026-12-23
 
 ### Added

@@ -1,6 +1,6 @@
 schemaVersion: 1
 name: akulik512/coding-policy
-version: 0.1.13
+version: 0.1.14
 description: Language-agnostic rules, skills and hooks for AI coding agents.
 source:
   repository: https://github.com/akulik512/coding-policy
@@ -68,6 +68,10 @@ artifacts:
         mode: always
     - id: language-diagnostics
       path: rules/code/language-diagnostics.md
+      activation:
+        mode: always
+    - id: ci-safety
+      path: rules/git/ci-safety.md
       activation:
         mode: always
   skills:
