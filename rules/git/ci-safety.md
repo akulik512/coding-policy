@@ -30,4 +30,5 @@ alwaysApply: true
 ## Always Watch CI
 
 - Watch every push to its required terminal gates.
+- Watch a PR to merge through the `release` skill.
 - Confirm each required publication before reporting a release confirmed.
