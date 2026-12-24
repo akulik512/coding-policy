@@ -16,6 +16,13 @@ and the package uses [Semantic Versioning](https://semver.org/).
   operations, and the ACR manifest entry. The rule is scoped by `paths` to
   skill files and `agent-plugin.yaml`.
 
+### Changed
+
+- Skill `release` follows `skill-authoring`: Step 6 "Merge and Release" is
+  split into Step 6 "Merge the Pull Request" and Step 7 "Publish the
+  Release", and every step states its handover explicitly. The
+  `ci-safety` contract points to Step 7 for confirming a publication.
+
 ## [0.1.18] - 2026-12-24
 
 ### Added
