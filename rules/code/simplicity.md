@@ -24,3 +24,4 @@ alwaysApply: true
 
 - Flag machinery that has no current need and name the smallest remedy.
 - Consider deletion or narrowing before adding safeguards.
+- Use the `review-severity` rule to judge the simplest design that meets the goal.
