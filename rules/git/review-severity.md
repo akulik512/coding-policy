@@ -30,7 +30,7 @@ alwaysApply: true
 
 ## Split Reading From Acting
 
-- Read every review body and comment in full before acting or merging.
+- Read all feedback under the `reviewer-feedback-reading` rule.
 - Independently verify reachability or the contract. Decline or downgrade unsupported findings with evidence. Ask for the missing path or contract instead of adding defensive branches.
 - Advisory → note it directly in the existing review conversation or task record.
 - Fold in same-surface advisories only if no additional push or checks are needed.

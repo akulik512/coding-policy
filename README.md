@@ -2,7 +2,7 @@
 
 An [ACR](https://context.supply/) package of rules and skills for AI coding agents.
 
-**Status:** 0.1.17.
+**Status:** 0.1.18.
 
 ## Contents
 
@@ -12,6 +12,7 @@ An [ACR](https://context.supply/) package of rules and skills for AI coding agen
 | Rule | `rules/git/sync-before-work.md` | Fetch first and start from the current remote default or the ref the task names |
 | Rule | `rules/git/ci-safety.md` | Branch naming, no `[skip ci]`, never disable failing tests, CI changes only in scope, watch CI to the end |
 | Rule | `rules/git/review-severity.md` | Label findings `[defect]`, `[policy mismatch]` or `[optional hardening]` with evidence; only substantiated material problems block a merge |
+| Rule | `rules/git/reviewer-feedback-reading.md` | Read every review body and inline comment in full before acting or merging; states and counts are not the text |
 | Rule | `rules/agent/required-read.md` | A rule's Required Read reference binds as part of the rule |
 | Rule | `rules/code/boy-scout.md` | Fix in-task defects; mention unrelated findings once instead of expanding the task |
 | Rule | `rules/code/simplicity.md` | KISS and YAGNI: solve today's need, nothing without a current caller |

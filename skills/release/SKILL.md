@@ -58,7 +58,7 @@ Process the steps in order. Do not skip ahead.
 
 - Watch checks to a terminal state under the `ci-safety` rule, for example with `gh pr checks <n> --watch`.
 - If the repository has no checks, say so and continue.
-- Read every review and comment from people and bots on the PR, across all pages: GitHub returns 30 items per page by default, so call `gh api` with `--paginate`.
+- Read every review and comment from people and bots on the PR under the `reviewer-feedback-reading` rule. GitHub returns 30 items per page by default, so call `gh api` with `--paginate`.
 - Fix failures and blocking feedback, push and re-run the local review on the new commits (Step 2), then return to this step.
 - Reply to each blocking comment with the fix commit or the evidence for declining it.
 
