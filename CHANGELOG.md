@@ -4,6 +4,22 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.18] - 2026-12-24
+
+### Added
+
+- Rule `rules/git/reviewer-feedback-reading.md`: before disposing of
+  feedback or merging, read every review body and inline comment in full
+  across all authors, states and pages; treat states, counts and
+  non-blocking labels as signals, not the text; a fresh approval does not
+  prove earlier feedback was handled; summarize findings that affect the
+  merge decision.
+
+### Changed
+
+- Rule `review-severity` and skill `release` Step 4 read feedback under
+  `reviewer-feedback-reading`.
+
 ## [0.1.17] - 2026-12-24
 
 ### Added
