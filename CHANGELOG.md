@@ -4,6 +4,24 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.21] - 2026-12-25
+
+### Added
+
+- Rule `rules/agent/script-delegation.md` with its contract in
+  `coding-contracts`: reusable deterministic logic goes in executable
+  scripts, reasoning stays with the model, no regex for meaning, scripts
+  are real files with JSON output for machines and one purpose each.
+  Scoped by `paths` to skills and scripts.
+- Rule `rules/agent/script-as-black-box.md` with its contract in
+  `coding-contracts`: a skill describes a script's inputs, outputs, exit
+  codes and side effects and leaves thresholds, conditions and lists in
+  the script. Scoped by `paths` to skill files.
+
+### Changed
+
+- Contract `skill-authoring` Scripts section points to the two new rules.
+
 ## [0.1.20] - 2026-12-25
 
 ### Added

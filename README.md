@@ -2,7 +2,7 @@
 
 An [ACR](https://context.supply/) package of rules and skills for AI coding agents.
 
-**Status:** 0.1.20.
+**Status:** 0.1.21.
 
 ## Contents
 
@@ -29,6 +29,8 @@ An [ACR](https://context.supply/) package of rules and skills for AI coding agen
 | Rule | `rules/agent/hook-action-reporting.md` | How to report ACR's session-start freshness findings; never change pins in response |
 | Rule | `rules/agent/skill-authoring.md` | How to write a skill: frontmatter, a name no built-in command uses, flat numbered steps, compact `SKILL.md`; applies only to skill files |
 | Rule | `rules/agent/context-writing-style.md` | Keep rules, skills and agent instructions short: cut explanations to the PR description, keep every constraint; applies only to those files |
+| Rule | `rules/agent/script-delegation.md` | Reusable deterministic logic in executable scripts with JSON output, reasoning with the model, no regex for meaning; applies only to skills and scripts |
+| Rule | `rules/agent/script-as-black-box.md` | A skill describes a script's inputs, outputs and failures, never its thresholds or conditions; applies only to skill files |
 | Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
 | Skill | `skills/release` | Readiness, independent local review by a separate agent, PR, CI watch, then merge and release only after your approval |
 

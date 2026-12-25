@@ -1,6 +1,6 @@
 schemaVersion: 1
 name: akulik512/coding-policy
-version: 0.1.20
+version: 0.1.21
 description: Language-agnostic rules, skills and hooks for AI coding agents.
 source:
   repository: https://github.com/akulik512/coding-policy
@@ -99,6 +99,21 @@ artifacts:
           - "**/SKILL.md"
           - "**/AGENTS.md"
           - "**/CLAUDE.md"
+    - id: script-delegation
+      path: rules/agent/script-delegation.md
+      activation:
+        mode: paths
+        paths:
+          - "**/SKILL.md"
+          - "**/skills/**"
+          - "**/scripts/**"
+    - id: script-as-black-box
+      path: rules/agent/script-as-black-box.md
+      activation:
+        mode: paths
+        paths:
+          - "**/SKILL.md"
+          - "**/skills/**"
   skills:
     - id: coding-contracts
       path: skills/coding-contracts
