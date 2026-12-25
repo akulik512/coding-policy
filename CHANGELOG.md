@@ -4,6 +4,17 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.20] - 2026-12-25
+
+### Added
+
+- Rule `rules/agent/context-writing-style.md` with its contract in
+  `coding-contracts`: text the agent loads without asking stays compact,
+  explanations and incidents move to the PR description, constraints and
+  literals stay, one directive per bullet, about 40 lines per rule. The
+  rule is scoped by `paths` to rules, `SKILL.md`, `AGENTS.md` and
+  `CLAUDE.md`.
+
 ## [0.1.19] - 2026-12-24
 
 ### Added
