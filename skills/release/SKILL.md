@@ -76,7 +76,7 @@ Process the steps in order. Do not skip ahead.
 ## Step 6 — Merge the Pull Request
 
 - Merge with `gh pr merge <n>` and the chosen method. Verify the merge commit is on the base branch.
-- Delete the merged branch locally and on the remote.
+- Delete the merged branch locally and on the remote. If the work ran in a worktree, remove it first under the `agent-worktree-isolation` rule.
 - Proceed to Step 7.
 
 ## Step 7 — Publish the Release

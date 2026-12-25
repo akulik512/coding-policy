@@ -4,6 +4,21 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.22] - 2026-12-25
+
+### Added
+
+- Rule `rules/git/agent-worktree-isolation.md` with its contract in
+  `coding-contracts`: writes that may run alongside another agent go in a
+  separate git worktree on a task branch, inspection of the shared checkout
+  stays read-only, and the agent removes only its own worktree after the
+  merge in a fixed order, leaving a locked worktree to its lock holder.
+
+### Changed
+
+- Skill `release` Step 6 removes the task's worktree under the new rule
+  before deleting the merged branch.
+
 ## [0.1.21] - 2026-12-25
 
 ### Added
