@@ -4,6 +4,25 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.19] - 2026-12-24
+
+### Added
+
+- Rule `rules/agent/skill-authoring.md` with its contract in
+  `coding-contracts`: `SKILL.md` frontmatter, a name that no built-in
+  command or other skill uses, an execution-mode preamble, flat numbered
+  one-action steps, explicit handovers, compact `SKILL.md` with references
+  beside it, calls to other skills by name, scripts for deterministic
+  operations, and the ACR manifest entry. The rule is scoped by `paths` to
+  skill files and `agent-plugin.yaml`.
+
+### Changed
+
+- Skill `release` follows `skill-authoring`: Step 6 "Merge and Release" is
+  split into Step 6 "Merge the Pull Request" and Step 7 "Publish the
+  Release", and every step states its handover explicitly. The
+  `ci-safety` contract points to Step 7 for confirming a publication.
+
 ## [0.1.18] - 2026-12-24
 
 ### Added
