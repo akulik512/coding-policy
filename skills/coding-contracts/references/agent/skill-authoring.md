@@ -47,8 +47,9 @@
 
 ## Scripts
 
-- A deterministic operation the agent would otherwise copy from a code block belongs in an executable script in the skill directory.
-- Name the script by its path relative to the skill directory and state its input and output in the step that runs it.
+- Decide between a script and the model under the `script-delegation` rule.
+- Name the script by its path relative to the skill directory.
+- Describe the script in the step that runs it under the `script-as-black-box` rule.
 
 ## Manifest
 
