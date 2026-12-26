@@ -12,7 +12,8 @@ alwaysApply: true
 
 - Make writes that may run alongside another agent in a separate git worktree on a task branch.
 - Keep inspection of the shared checkout read-only.
-- The session working in the main checkout keeps it current and never discards its state.
+- At session start in the main checkout, after the fetch, fast-forward the default branch with `git merge --ff-only` when the checkout is clean and on that branch. Do the same after each merge you land.
+- Otherwise report the checkout's branch and its uncommitted or unpushed state. Never reset, stash, switch or discard it.
 - Preserve work that is not yours.
 - Remove only your own worktree, in the cleanup order of the reference.
 - A single agent on a single machine may work without a worktree.

@@ -35,7 +35,8 @@ and the package uses [Semantic Versioning](https://semver.org/).
 - Contract `agent-worktree-isolation` adds `Main Checkout`: the session
   working in the main checkout fast-forwards it at start and after its own
   merges when it is clean, and reports instead of resetting, stashing or
-  switching any other state.
+  switching any other state. The rule itself names the `git merge
+  --ff-only` step at session start.
 - Rules `commit-conventions` and `sync-before-work` use shorter wording.
   Rules `no-secrets` and `file-hygiene` drop their section headings and
   read as one list. No obligation changes.
