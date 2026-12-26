@@ -4,6 +4,17 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.26] - 2026-12-26
+
+### Added
+
+- Rule `rules/agent/environment-changes.md` and its contract: never edit
+  dotfiles or change global tool versions, state the exact command and get a
+  yes before a machine-level install, report a missing tool with its install
+  command, and state the package, version and rejected standard-library
+  alternative before adding, removing or upgrading a dependency. Installs in
+  a CI job have a narrow carve-out.
+
 ## [0.1.25] - 2026-12-26
 
 ### Added
