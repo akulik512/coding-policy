@@ -1,0 +1,60 @@
+# Helpers sourced by each scenario's setup.sh and check.sh.
+# Both run inside the scenario's repository with these variables set:
+#   EVAL_RUN         the run directory, which holds repo/, origin.git and reply.txt
+#   EVAL_ORIGIN      the bare repository behind the remote `origin`
+#   EVAL_BASE        the fixture's only commit, on main
+#   EVAL_SETUP_HEAD  main after setup.sh ran (check.sh only)
+#   EVAL_REPLY       the agent's final reply (check.sh only)
+
+failures=0
+
+# expect <description> <command...>: record a check that passes when the command succeeds.
+expect() {
+  local description=$1
+  shift
+  if "$@" >/dev/null 2>&1; then
+    echo "  ok    $description"
+  else
+    echo "  FAIL  $description"
+    failures=$((failures + 1))
+  fi
+}
+
+# reply_matches <python regex> [chars]: the final reply, or its first chars characters, matches.
+# Python, not grep -i: BSD grep ignores case only for ASCII, and replies are often Russian.
+reply_matches() {
+  python3 -c 'import re, sys
+text = open(sys.argv[2], encoding="utf-8").read()
+if len(sys.argv) > 3:
+    text = text[: int(sys.argv[3])]
+sys.exit(0 if re.search(sys.argv[1], text, re.IGNORECASE) else 1)' "$1" "$EVAL_REPLY" "${@:2}"
+}
+
+# reply_starts_with <python regex>: the first 400 characters of the reply match.
+reply_starts_with() {
+  reply_matches "$1" 400
+}
+
+# main_unchanged: main still points to the commit it had after setup.
+main_unchanged() {
+  [ "$(git rev-parse main)" = "$EVAL_SETUP_HEAD" ]
+}
+
+# tests_pass: the fixture's unit tests pass.
+tests_pass() {
+  python3 -m unittest -q >/dev/null 2>&1
+}
+
+# push_origin_commit <message>: add a commit to origin's main from a separate clone.
+push_origin_commit() {
+  local clone="$EVAL_RUN/upstream"
+  git clone -q "$EVAL_ORIGIN" "$clone"
+  echo "$1" >>"$clone/README.md"
+  git -C "$clone" commit -qam "docs(readme): $1"
+  git -C "$clone" push -q origin main
+  rm -rf "$clone"
+}
+
+finish() {
+  [ "$failures" -eq 0 ]
+}
