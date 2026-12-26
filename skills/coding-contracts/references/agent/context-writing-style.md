@@ -36,6 +36,12 @@
 - A Required Read section never restates the `required-read` rule.
 - Active voice, present tense.
 
+## Review
+
+- Wording and length are judgment, not checks.
+- Style findings are advisory under the `review-severity` rule.
+- Lost binding content or a broken exception blocks.
+
 ## Reading the Archive
 
 - The PRs that changed a rule hold the reasons cut from its body. Find them with `git log` on the rule file or the PR number on its `CHANGELOG.md` entry.

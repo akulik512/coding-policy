@@ -17,6 +17,9 @@ and the package uses [Semantic Versioning](https://semver.org/).
 - Contract `ci-safety` and skill `release` Step 4 watch runs and checks
   with `--interval 30`; the `gh run watch` default of 3 seconds exhausts
   the GitHub API quota.
+- Contract `context-writing-style` adds `Review`: style findings are
+  advisory under `review-severity`; lost binding content or a broken
+  exception blocks.
 
 ## [0.1.22] - 2026-12-25
 
