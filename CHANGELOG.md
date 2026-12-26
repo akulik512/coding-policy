@@ -4,6 +4,17 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.28] - 2026-12-26
+
+### Added
+
+- Rule `rules/code/architecture-decisions.md` and its contract: a decision
+  later work must honor (dependency, contract, storage, boundary, topology,
+  security model) gets a numbered ADR in `docs/adr/` in the same PR, with
+  Status, Date, Context, Decision and Consequences; an accepted ADR is
+  superseded, never rewritten. Bug fixes, contract-preserving refactors and
+  features inside the existing design get none.
+
 ## [0.1.27] - 2026-12-26
 
 ### Added
