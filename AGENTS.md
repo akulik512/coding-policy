@@ -42,6 +42,10 @@ rules. When in doubt, leave it out and ask the owner.
   every scenario starts from; `evals/lib.sh` holds shared helpers. The
   package does not ship `evals/`.
 - `scripts/run-evals.sh`: runs the scenarios. See the README.
+- `scripts/check-realization.sh`: installs the checkout for every agent ACR
+  realizes at publish time. Run it before pushing a release tag: `acr publish`
+  refuses a package whose rules exceed an agent's instruction-file limit, such
+  as Antigravity's 24 000 bytes for `AGENTS.md`.
 
 ## Working rules
 
