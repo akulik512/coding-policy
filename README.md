@@ -2,7 +2,7 @@
 
 An [ACR](https://context.supply/) package of rules and skills for AI coding agents.
 
-**Status:** 0.1.23.
+**Status:** 0.1.24.
 
 ## Contents
 
