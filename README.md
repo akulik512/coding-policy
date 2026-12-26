@@ -25,6 +25,7 @@ An [ACR](https://context.supply/) package of rules and skills for AI coding agen
 | Rule | `rules/code/no-secrets.md` | No committed or logged secrets; `.env.example`; pre-commit secret scan |
 | Rule | `rules/code/code-formatting.md` | Use the project's formatter and linter; formatting in its own commit |
 | Rule | `rules/code/file-hygiene.md` | `.gitignore`, no generated files in git, lock files committed, stdout/stderr and exit codes |
+| Rule | `rules/code/documentation.md` | Update docs and comments a change makes stale in the same PR; short comments, no narration; stale docs block, wording is advisory |
 | Rule | `rules/code/dependency-management.md` | Stdlib first, declare and pin dependencies, renewal for every pin, no vendoring; carve-outs in the contract |
 | Rule | `rules/code/language-diagnostics.md` | Use the project's language server; fix findings or suppress inline with a cause; gate CI at zero findings |
 | Rule | `rules/agent/hook-action-reporting.md` | How to report ACR's session-start freshness findings; never change pins in response |

@@ -6,6 +6,13 @@ and the package uses [Semantic Versioning](https://semver.org/).
 
 ## [0.1.23] - 2026-12-26
 
+### Added
+
+- Rule `rules/code/documentation.md`: update docs and comments a change
+  makes stale in the same PR, keep docs concise, keep comments to a line or
+  two without narration; stale or wrong docs block review, wording is
+  advisory.
+
 ### Changed
 
 - Contract `testing-standards` adds `Merit` (each test guards a plausible

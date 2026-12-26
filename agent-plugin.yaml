@@ -58,6 +58,10 @@ artifacts:
       path: rules/code/file-hygiene.md
       activation:
         mode: always
+    - id: documentation
+      path: rules/code/documentation.md
+      activation:
+        mode: always
     - id: dependency-management
       path: rules/code/dependency-management.md
       activation:
