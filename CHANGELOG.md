@@ -4,6 +4,22 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.25] - 2026-12-26
+
+### Added
+
+- Hook `hooks/git-sync.sh` (session start): fetch `origin` with a deadline
+  and without repository hooks, fast-forward the default branch when it is
+  checked out, clean and strictly behind, and report every other state
+  (ahead, diverged, dirty, another branch, failed fetch) as session-start
+  status.
+
+### Changed
+
+- Rules `sync-before-work` and `agent-worktree-isolation`: the hook's status
+  counts as the session-start fetch and fast-forward; the agent does them
+  itself only when the status is missing or reports a failed fetch.
+
 ## [0.1.24] - 2026-12-26
 
 ### Changed

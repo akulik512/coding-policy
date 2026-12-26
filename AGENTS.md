@@ -33,6 +33,8 @@ rules. When in doubt, leave it out and ask the owner.
   same category folder and has the same file name as its rule.
 - `skills/<name>/SKILL.md`: one directory per skill, listed in
   `artifacts.skills`.
+- `hooks/<name>.sh`: one script per hook, listed in `artifacts.hooks`, with
+  its tests in `tests/<name>.sh`. Run them after changing the hook.
 - `evals/<scenario>/`: an eval scenario that checks a rule's effect on a
   live agent. `task.md` is the prompt, `check.sh` checks the outcome, and the
   optional `setup.sh`, `tools` and `env` prepare the repository, allow more
