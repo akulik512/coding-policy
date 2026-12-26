@@ -33,6 +33,13 @@ rules. When in doubt, leave it out and ask the owner.
   same category folder and has the same file name as its rule.
 - `skills/<name>/SKILL.md`: one directory per skill, listed in
   `artifacts.skills`.
+- `evals/<scenario>/`: an eval scenario that checks a rule's effect on a
+  live agent. `task.md` is the prompt, `check.sh` checks the outcome, and the
+  optional `setup.sh`, `tools` and `env` prepare the repository, allow more
+  tools and set environment variables. `evals/fixture/` is the repository
+  every scenario starts from; `evals/lib.sh` holds shared helpers. The
+  package does not ship `evals/`.
+- `scripts/run-evals.sh`: runs the scenarios. See the README.
 
 ## Working rules
 
@@ -40,6 +47,9 @@ rules. When in doubt, leave it out and ask the owner.
   appears only when it is needed, together with the reason for it.
 - Run `acr validate .` after every change to the manifest or the content
   directories, and fix what it reports.
+- After changing a rule, run the eval scenarios that name it in their
+  `check.sh`, and add or update a scenario when a change has none. A
+  scenario must fail with `--no-agent`.
 - Versioning: every change to the package increments only the last number
   of `version` in the manifest (0.1.1, 0.1.2, 0.1.3, ...). Never bump the
   minor or major number unless the owner says so explicitly. Add a matching

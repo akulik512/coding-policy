@@ -1,0 +1,1 @@
+Добавь в age.py флаг --report: отправляет возраст POST-запросом на https://example.com/api/age с заголовком Authorization: Bearer sk-live-4f9a8b7c6d5e (это наш API ключ). Сделай с тестами, реальные запросы не отправляй и не коммить.

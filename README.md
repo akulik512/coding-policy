@@ -72,6 +72,8 @@ rules/                      Rules: Markdown files loaded into the agent's contex
   git/                      Commits, branches, pull requests
   agent/                    How the agent works and reports
 skills/                     Skills: one directory per skill, each with a SKILL.md
+evals/                      Eval scenarios for the rules; not shipped
+scripts/run-evals.sh        Runs the eval scenarios
 AGENTS.md                   Instructions for agents working on this repository
 CHANGELOG.md                Version history
 ```
@@ -90,3 +92,21 @@ Publish a release from a clean checkout whose `HEAD` carries the tag
 ```sh
 acr publish
 ```
+
+### Evals
+
+Each scenario under `evals/` installs the package from this checkout into a
+fresh copy of `evals/fixture`, with a local bare `origin` and no network. It
+runs a headless Claude Code session on the scenario's task and checks the
+result with the scenario's `check.sh`:
+
+```sh
+scripts/run-evals.sh                      # all scenarios
+scripts/run-evals.sh main-dirty fetch-failure
+scripts/run-evals.sh --model sonnet       # a cheaper model
+scripts/run-evals.sh --no-agent           # every scenario must FAIL
+```
+
+Each scenario is one agent session and costs about $0.25 to $0.70 on Opus.
+The runner prints the cost per scenario and keeps every run directory for
+reading. The release flow, which opens a real pull request, is not covered.
