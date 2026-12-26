@@ -8,6 +8,16 @@
 - Inspection that turns into "let me fix this one thing" isolates first and makes the fix inside the worktree.
 - A single agent on a single machine may use worktrees but does not have to.
 
+## Main Checkout
+
+- The session whose working directory is the main checkout owns it.
+- At session start and after each merge it lands, the owner fast-forwards the local default branch to the fetched origin default when the checkout is clean and on that branch.
+- Otherwise the owner reports the checkout's branch and its uncommitted or unpushed state and leaves them in place. It never resets, stashes, switches or discards them on its own authority.
+- The owner does not poll for merges by others. Session start and its own merges are enough.
+- Other agents change the main checkout only through the safe fast-forward of the `sync-before-work` rule and the post-merge order under Cleanup.
+- The owner's own task work follows When to Isolate.
+- If the main checkout is on the owner's own task branch, the owner moves that work to a worktree and, when the checkout is clean, returns it to the default branch. Otherwise it reports the state and asks.
+
 ## How to Isolate
 
 - A worktree is an extra working tree made with `git worktree add`. It has its own branch and shares the repository's object store.

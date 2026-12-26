@@ -4,6 +4,43 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.23] - 2026-12-26
+
+### Added
+
+- Rule `rules/code/documentation.md`: update docs and comments a change
+  makes stale in the same PR, keep docs concise, keep comments to a line or
+  two without narration; stale or wrong docs block review, wording is
+  advisory.
+
+### Changed
+
+- Contract `testing-standards` adds `Merit` (each test guards a plausible
+  bug no other test catches), `Vacuous Tests` (a test that passes whether
+  or not the behavior works is a defect), `Mutation Proof` (coverage and
+  deletion claims are proven by mutation) and `Cost` (smallest fixtures, no
+  production code only tests use). The rule's Required Read routes test
+  authoring, deletion and review to them.
+- Contract `ci-safety` and skill `release` Step 4 watch runs and checks
+  with `--interval 30`; the `gh run watch` default of 3 seconds exhausts
+  the GitHub API quota.
+- Contract `context-writing-style` adds `Review`: style findings are
+  advisory under `review-severity`; lost binding content or a broken
+  exception blocks.
+- Rule `simplicity`: when only a rule or design needs some machinery, ask
+  the owner whether that rule is still needed and what it costs; shorter
+  wording in Implementation.
+- Rule `hook-action-reporting`: report skipped, failed or offline startup checks in
+  the first reply, before task work.
+- Contract `agent-worktree-isolation` adds `Main Checkout`: the session
+  working in the main checkout fast-forwards it at start and after its own
+  merges when it is clean, and reports instead of resetting, stashing or
+  switching any other state. The rule itself names the `git merge
+  --ff-only` step at session start.
+- Rules `commit-conventions` and `sync-before-work` use shorter wording.
+  Rules `no-secrets` and `file-hygiene` drop their section headings and
+  read as one list. No obligation changes.
+
 ## [0.1.22] - 2026-12-25
 
 ### Added

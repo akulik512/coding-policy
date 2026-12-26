@@ -16,12 +16,13 @@ alwaysApply: true
 - State the problem and smallest solution in conversation or PR.
 - Before correcting the same area again, restate the problem in the requester’s words and name the simplest feasible approach.
 - Try instructions, agent action, platform behavior or deletion before automation.
-- Prefer a smaller remedy when it meets the same requirement. Keep unrelated defects separate instead of expanding the change to fix them.
-- Name the simpler options’ gaps. Justify machinery with requirements, platform gaps, maintenance and failure likelihood and impact.
-- Keep justification brief. Add no approval gate.
+- Prefer a smaller remedy that meets the same requirement. Keep unrelated defects out of the change.
+- Name the simpler options’ gaps. Briefly justify machinery with requirements, platform gaps, maintenance and failure likelihood and impact.
+- Add no approval gate.
 
 ## Review
 
 - Flag machinery that has no current need and name the smallest remedy.
+- When a rule or design is the only reason for some machinery, ask the owner "Is <rule> still needed? It costs <machinery>."
 - Consider deletion or narrowing before adding safeguards.
 - Use the `review-severity` rule to judge the simplest design that meets the goal.

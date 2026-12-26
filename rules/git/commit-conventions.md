@@ -7,7 +7,7 @@ alwaysApply: true
 ## Commit Messages
 
 - Subject follows `<type>(<scope>): <imperative summary>`, same as PR titles
-- **Imperative mood** in the subject line: "add feature", not "added feature" or "adds feature"
+- **Imperative mood** in the subject line: "add feature", not "added" or "adds"
 - Subject line ~50 characters; hard limit at 72
 - Body explains **why**, not what — the diff shows what changed
 - Separate subject from body with a blank line
@@ -16,7 +16,7 @@ alwaysApply: true
 
 - Each commit represents one logical change
 - Don't mix refactors with features, formatting with bug fixes, or dependency updates with code changes
-- If you need to refactor before implementing, that's a separate commit
+- A refactor before implementing is a separate commit
 - Inspect `git status` before staging
 - Stage only the files the change intends; unrelated uncommitted work stays out of the commit
 
