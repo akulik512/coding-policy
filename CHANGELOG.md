@@ -32,6 +32,10 @@ and the package uses [Semantic Versioning](https://semver.org/).
   wording in Implementation.
 - Rule `hook-action-reporting`: report skipped, failed or offline startup checks in
   the first reply, before task work.
+- Contract `agent-worktree-isolation` adds `Main Checkout`: the session
+  working in the main checkout fast-forwards it at start and after its own
+  merges when it is clean, and reports instead of resetting, stashing or
+  switching any other state.
 
 ## [0.1.22] - 2026-12-25
 
