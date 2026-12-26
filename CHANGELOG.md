@@ -4,6 +4,14 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.24] - 2026-12-26
+
+### Changed
+
+- Rule `file-hygiene`: a request to commit reproducible output gets a
+  warning that the rule forbids it and a confirmation question; the agent
+  commits it only after an explicit yes.
+
 ## [0.1.23] - 2026-12-26
 
 ### Added
