@@ -36,6 +36,9 @@ and the package uses [Semantic Versioning](https://semver.org/).
   working in the main checkout fast-forwards it at start and after its own
   merges when it is clean, and reports instead of resetting, stashing or
   switching any other state.
+- Rules `commit-conventions` and `sync-before-work` use shorter wording.
+  Rules `no-secrets` and `file-hygiene` drop their section headings and
+  read as one list. No obligation changes.
 
 ## [0.1.22] - 2026-12-25
 
