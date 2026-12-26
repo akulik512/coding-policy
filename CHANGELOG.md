@@ -4,6 +4,14 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.29] - 2026-12-26
+
+### Changed
+
+- Rule `documentation`: comments explain constraints, intent and
+  non-obvious behavior next to the code, and such comments stay when the
+  code around them changes.
+
 ## [0.1.28] - 2026-12-26
 
 ### Added
