@@ -27,6 +27,9 @@ and the package uses [Semantic Versioning](https://semver.org/).
 - Contract `context-writing-style` adds `Review`: style findings are
   advisory under `review-severity`; lost binding content or a broken
   exception blocks.
+- Rule `simplicity`: when only a rule or design needs some machinery, ask
+  the owner whether that rule is still needed and what it costs; shorter
+  wording in Implementation.
 
 ## [0.1.22] - 2026-12-25
 
