@@ -2,7 +2,7 @@
 
 An [ACR](https://context.supply/) package of rules and skills for AI coding agents.
 
-**Status:** 0.1.29.
+**Status:** 0.1.30.
 
 ## Contents
 
@@ -80,6 +80,7 @@ hooks/                      Hooks: scripts ACR registers with the agent
 tests/                      Tests for the hooks
 evals/                      Eval scenarios for the rules; not shipped
 scripts/run-evals.sh        Runs the eval scenarios
+scripts/check-realization.sh  Checks the package realizes for every agent
 AGENTS.md                   Instructions for agents working on this repository
 CHANGELOG.md                Version history
 ```
@@ -90,6 +91,13 @@ Validate the manifest and the files it publishes:
 
 ```sh
 acr validate .
+```
+
+Before tagging, check that every agent ACR publishes for can realize the
+package; it prints the size of the realized instruction files:
+
+```sh
+scripts/check-realization.sh
 ```
 
 Publish a release from a clean checkout whose `HEAD` carries the tag

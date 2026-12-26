@@ -4,6 +4,16 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.30] - 2026-12-26
+
+### Changed
+
+- Rules `verify-before-done` and `review-severity` keep a short boundary and
+  route to new contracts in `skills/coding-contracts/references/`, which hold
+  their previous full text. The rules realized into `AGENTS.md` now fit the
+  24 000-byte limit of Antigravity, which blocked publishing 0.1.29.
+  `scripts/check-realization.sh` catches such a failure before a tag.
+
 ## [0.1.29] - 2026-12-26
 
 ### Changed
