@@ -30,6 +30,8 @@ and the package uses [Semantic Versioning](https://semver.org/).
 - Rule `simplicity`: when only a rule or design needs some machinery, ask
   the owner whether that rule is still needed and what it costs; shorter
   wording in Implementation.
+- Rule `hook-action-reporting`: report skipped, failed or offline startup checks in
+  the first reply, before task work.
 
 ## [0.1.22] - 2026-12-25
 
