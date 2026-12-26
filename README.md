@@ -2,7 +2,7 @@
 
 An [ACR](https://context.supply/) package of rules and skills for AI coding agents.
 
-**Status:** 0.1.24.
+**Status:** 0.1.25.
 
 ## Contents
 
@@ -33,6 +33,7 @@ An [ACR](https://context.supply/) package of rules and skills for AI coding agen
 | Rule | `rules/agent/context-writing-style.md` | Keep rules, skills and agent instructions short: cut explanations to the PR description, keep every constraint; applies only to those files |
 | Rule | `rules/agent/script-delegation.md` | Reusable deterministic logic in executable scripts with JSON output, reasoning with the model, no regex for meaning; applies only to skills and scripts |
 | Rule | `rules/agent/script-as-black-box.md` | A skill describes a script's inputs, outputs and failures, never its thresholds or conditions; applies only to skill files |
+| Hook | `hooks/git-sync.sh` | At session start: fetch `origin`, fast-forward a clean default branch that is checked out and behind, report every other state |
 | Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
 | Skill | `skills/release` | Readiness, independent local review by a separate agent, PR, CI watch, then merge and release only after your approval |
 
@@ -72,6 +73,8 @@ rules/                      Rules: Markdown files loaded into the agent's contex
   git/                      Commits, branches, pull requests
   agent/                    How the agent works and reports
 skills/                     Skills: one directory per skill, each with a SKILL.md
+hooks/                      Hooks: scripts ACR registers with the agent
+tests/                      Tests for the hooks
 evals/                      Eval scenarios for the rules; not shipped
 scripts/run-evals.sh        Runs the eval scenarios
 AGENTS.md                   Instructions for agents working on this repository
@@ -91,6 +94,12 @@ Publish a release from a clean checkout whose `HEAD` carries the tag
 
 ```sh
 acr publish
+```
+
+Run the hook tests:
+
+```sh
+bash tests/git-sync.sh
 ```
 
 ### Evals

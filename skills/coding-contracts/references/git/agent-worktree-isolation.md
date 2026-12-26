@@ -12,6 +12,7 @@
 
 - The session whose working directory is the main checkout owns it.
 - At session start and after each merge it lands, the owner fast-forwards the local default branch to the fetched origin default when the checkout is clean and on that branch.
+- At session start the `git-sync` hook does this and reports the result as `Session-start status — git sync:`. The owner acts on that status. It fetches and fast-forwards itself only when the status is missing or reports a failed fetch.
 - Otherwise the owner reports the checkout's branch and its uncommitted or unpushed state and leaves them in place. It never resets, stashes, switches or discards them on its own authority.
 - The owner does not poll for merges by others. Session start and its own merges are enough.
 - Other agents change the main checkout only through the safe fast-forward of the `sync-before-work` rule and the post-merge order under Cleanup.
