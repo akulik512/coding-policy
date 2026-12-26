@@ -23,6 +23,6 @@ alwaysApply: true
 ## Review
 
 - Flag machinery that has no current need and name the smallest remedy.
-- If only a rule or design needs the machinery, ask the owner "Is <rule> still needed? It costs <machinery>."
+- When a rule or design is the only reason for some machinery, ask the owner "Is <rule> still needed? It costs <machinery>."
 - Consider deletion or narrowing before adding safeguards.
 - Use the `review-severity` rule to judge the simplest design that meets the goal.
