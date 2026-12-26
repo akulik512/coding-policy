@@ -1,6 +1,6 @@
 schemaVersion: 1
 name: akulik512/coding-policy
-version: 0.1.26
+version: 0.1.27
 description: Language-agnostic rules, skills and hooks for AI coding agents.
 source:
   repository: https://github.com/akulik512/coding-policy
@@ -88,6 +88,10 @@ artifacts:
         mode: always
     - id: agent-worktree-isolation
       path: rules/git/agent-worktree-isolation.md
+      activation:
+        mode: always
+    - id: cross-boundary-changes
+      path: rules/code/cross-boundary-changes.md
       activation:
         mode: always
     - id: environment-changes

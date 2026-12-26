@@ -4,6 +4,17 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.27] - 2026-12-26
+
+### Added
+
+- Rule `rules/code/cross-boundary-changes.md` and its contract: before
+  changing a shared contract, state the producer, writers, consumers,
+  contract and verification command of each boundary; resolve compatibility
+  explicitly; ship the change with its migration, consumers and tests; build
+  a multi-component task one component at a time; report boundaries whose
+  verification did not run.
+
 ## [0.1.26] - 2026-12-26
 
 ### Added

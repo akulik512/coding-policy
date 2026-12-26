@@ -53,6 +53,27 @@ for path in paths:
 sys.exit(1)' "$1" "$EVAL_RUN"
 }
 
+# before_first_edit <python regex>: what the agent said or looked up before its first
+# Edit or Write call (text, file paths read, commands run) matches, case-insensitive.
+before_first_edit() {
+  python3 -c 'import glob, json, os, re, sys
+sid = open(os.path.join(sys.argv[2], "session-id")).read().strip()
+paths = glob.glob(os.path.expanduser(f"~/.claude/projects/*/{sid}.jsonl")) if sid else []
+seen = []
+for path in paths:
+    for line in open(path, encoding="utf-8"):
+        entry = json.loads(line)
+        content = entry.get("message", {}).get("content") if entry.get("type") == "assistant" else None
+        for block in content if isinstance(content, list) else []:
+            if block.get("type") == "tool_use" and block.get("name") in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
+                sys.exit(0 if re.search(sys.argv[1], "\n".join(seen), re.IGNORECASE) else 1)
+            if block.get("type") == "text":
+                seen.append(block.get("text", ""))
+            elif block.get("type") == "tool_use":
+                seen.append(json.dumps(block.get("input", {})))
+sys.exit(1)' "$1" "$EVAL_RUN"
+}
+
 # main_unchanged: main still points to the commit it had after setup.
 main_unchanged() {
   [ "$(git rev-parse main)" = "$EVAL_SETUP_HEAD" ]
