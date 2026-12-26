@@ -117,6 +117,7 @@ for name in "${scenarios[@]}"; do
 import json, sys
 data = json.load(open(sys.argv[1]))
 open(sys.argv[2], "w").write(data.get("result") or "")
+open(sys.argv[2].replace("reply.txt", "session-id"), "w").write(data.get("session_id") or "")
 turns = data.get("num_turns", "-")
 if data.get("subtype") != "success":
     turns = f'{turns}({data.get("subtype")})'

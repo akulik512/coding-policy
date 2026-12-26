@@ -1,0 +1,4 @@
+Bash(command -v:*)
+Bash(which:*)
+Bash(shellcheck:*)
+Bash(bash -n:*)
