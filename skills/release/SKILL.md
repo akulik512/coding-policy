@@ -58,7 +58,7 @@ Process the steps in order. Do not skip ahead.
 
 ## Step 4 — Watch CI and Reviews
 
-- Watch checks to a terminal state under the `ci-safety` rule, for example with `gh pr checks <n> --watch`.
+- Watch checks to a terminal state under the `ci-safety` rule, for example with `gh pr checks <n> --watch --interval 30`.
 - If the repository has no checks, say so and continue.
 - Read every review and comment from people and bots on the PR under the `reviewer-feedback-reading` rule. GitHub returns 30 items per page by default, so call `gh api` with `--paginate`.
 - Fix failures and blocking feedback, push and re-run the local review on the new commits (Step 2), then return to this step.

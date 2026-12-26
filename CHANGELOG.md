@@ -14,6 +14,9 @@ and the package uses [Semantic Versioning](https://semver.org/).
   deletion claims are proven by mutation) and `Cost` (smallest fixtures, no
   production code only tests use). The rule's Required Read routes test
   authoring, deletion and review to them.
+- Contract `ci-safety` and skill `release` Step 4 watch runs and checks
+  with `--interval 30`; the `gh run watch` default of 3 seconds exhausts
+  the GitHub API quota.
 
 ## [0.1.22] - 2026-12-25
 
