@@ -4,25 +4,13 @@ alwaysApply: true
 
 # Simplicity
 
-## KISS and YAGNI
+## Required Read
 
-- Solve today’s need and scope lessons to observed failures.
-- Add no option, flag, schema version, fallback or extension without a current caller or observed failure.
-- Add no abstraction for one caller or setting for one value.
+- Before designing a change, adding machinery or reviewing a design, read `skills/coding-contracts/references/code/simplicity.md` in full.
+
+## Boundary
+
+- Solve today's need. Add no option, fallback, abstraction or setting without a current caller or an observed failure.
 - Prefer deletion. Remove what the change leaves unused.
-
-## Implementation
-
-- State the problem and smallest solution in conversation or PR.
-- Before correcting the same area again, restate the problem in the requester’s words and name the simplest feasible approach.
-- Try instructions, agent action, platform behavior or deletion before automation.
-- Prefer a smaller remedy that meets the same requirement. Keep unrelated defects out of the change.
-- Name the simpler options’ gaps. Briefly justify machinery with requirements, platform gaps, maintenance and failure likelihood and impact.
-- Add no approval gate.
-
-## Review
-
-- Flag machinery that has no current need and name the smallest remedy.
-- When a rule or design is the only reason for some machinery, ask the owner "Is <rule> still needed? It costs <machinery>."
-- Consider deletion or narrowing before adding safeguards.
-- Use the `review-severity` rule to judge the simplest design that meets the goal.
+- In review, flag machinery without a current need and name the smallest remedy.
+- When a rule is the only reason for machinery, ask the owner "Is <rule> still needed? It costs <machinery>."

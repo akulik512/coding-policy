@@ -4,6 +4,21 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [0.1.31] - 2026-12-27
+
+### Changed
+
+- Rules keep a short boundary of imperatives and route detail to contracts.
+  `commit-conventions`, `simplicity`, `external-repo-contributions`,
+  `no-secrets` and `file-hygiene` get new contracts with their previous full
+  text. `testing-standards`, `dependency-management`, `language-diagnostics`,
+  `ci-safety` and `verify-before-done` read their contract in full instead of
+  listing sections. `response-clarity`, `code-formatting` and
+  `reviewer-feedback-reading` drop their subsections. The realized `AGENTS.md`
+  shrinks from 22 299 to about 17 400 bytes.
+- The `coding-contracts` skill no longer lists contracts; the path pattern
+  covers all of them.
+
 ## [0.1.30] - 2026-12-26
 
 ### Changed
