@@ -30,16 +30,6 @@ section and whole-reference reads. The coding contracts live at:
 skills/coding-contracts/references/<category>/<rule-name>.md
 ```
 
-Current contracts:
-
-| Rule | Contract |
-|---|---|
-| `testing-standards` | `references/code/testing-standards.md` |
-| `error-handling` | `references/code/error-handling.md` |
-| `dependency-management` | `references/code/dependency-management.md` |
-| `language-diagnostics` | `references/code/language-diagnostics.md` |
-| `ci-safety` | `references/git/ci-safety.md` |
-
 Resolve paths within this installed skill, or this repository when maintaining it.
 Load additional references only when their own rule triggers apply.
 

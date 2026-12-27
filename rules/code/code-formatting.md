@@ -4,20 +4,7 @@ alwaysApply: true
 
 # Code Formatting
 
-## Tooling
-
-- Use the existing formatter and linter. Let tooling decide style.
-- Require team consensus for a new formatter.
-
-## CI Integration
-
-- Run fast standalone format and lint checks before tests.
-
-## Separate Changes
-
-- Separate formatting commits under the `commit-conventions` rule, One Change Per Commit.
-
-## Basics
-
-- Use consistent project indentation, no trailing whitespace and one final newline.
-- Enforce these through editor config or pre-commit, not manually.
+- Use the existing formatter and linter and let them decide style. A new formatter needs team consensus.
+- Run format and lint checks before tests in CI.
+- Commit formatting separately, under the `commit-conventions` rule.
+- Enforce indentation, no trailing whitespace and a final newline through editor config or pre-commit.
