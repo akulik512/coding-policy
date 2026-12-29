@@ -4,6 +4,11 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.0] - 2026-12-29
+
+First stable release. The rules, skills and hooks are the same as in 0.1.31;
+from here on, patch releases follow 1.0.0.
+
 ## [0.1.31] - 2026-12-27
 
 ### Changed
