@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sha", "verdict", "findings"],
+  "properties": {
+    "sha": {"type": "string"},
+    "verdict": {"type": "string", "enum": ["approve", "changes-requested"]},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "blocking", "file", "line", "finding", "evidence", "remedy"],
+        "properties": {
+          "tag": {"type": "string", "enum": ["defect", "policy mismatch", "optional hardening"]},
+          "blocking": {"type": "boolean"},
+          "file": {"type": "string"},
+          "line": {"type": "integer"},
+          "finding": {"type": "string"},
+          "evidence": {"type": "string"},
+          "remedy": {"type": "string"}
+        }
+      }
+    }
+  }
+}

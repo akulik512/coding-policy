@@ -4,6 +4,20 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-29
+
+### Changed
+
+- The `release` skill's local review runs as a one-shot Codex reviewer in its
+  own Rex window when the agent is inside Rex, `codex` is installed and the
+  agent is not Codex itself. The new `scripts/rex-review.sh` builds the brief
+  from `references/reviewer.md`, runs `codex exec` in Codex's read-only
+  sandbox, waits with Rex and prints a JSON verdict that
+  `scripts/verdict.schema.json` describes. Without Rex or `codex`, the
+  review runs in a subagent as before.
+- `tests/rex-review.sh` tests the script with stub `rex` and `codex`; the
+  `rex-review` eval runs the step with a live agent in Rex.
+
 ## [1.0.1] - 2026-12-29
 
 ### Fixed

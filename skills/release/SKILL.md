@@ -26,15 +26,26 @@ Process the steps in order. Do not skip ahead.
 
 ## Step 2 — Local Review
 
-- Start a reviewer as a separate agent with fresh context, such as a subagent. Give it the prompt in `references/reviewer.md`, the base and head commits, and the review round.
-- On round two and later, also give it the previous findings and your disposition of each.
+- If you are not Codex, run the round as a one-shot Codex reviewer in a Rex window:
+
+  ```
+  scripts/rex-review.sh <base> <head> <round> [<previous>]
+  ```
+
+  - Run it from the root of the checkout under review. From round two on, `<previous>` is a file with the previous findings and your disposition of each.
+  - It blocks until the reviewer exits, usually for minutes. Run it in the background if your tool limits command time.
+  - Exit 0: stdout is the verdict, JSON with `sha`, `verdict` (`approve` or `changes-requested`) and `findings`, each with `tag`, `blocking`, `file`, `line`, `finding`, `evidence` and `remedy`.
+  - Exit 3: stdout is `{"unavailable": "<reason>"}`, such as not running inside Rex or Codex not installed. Use the fallback below.
+  - Exit 1: the reviewer failed, or returned no verdict for the head commit or one that contradicts its findings; stderr names its log. Tell the user, then use the fallback below.
+  - Inputs, outputs and side effects: see the header comment of `scripts/rex-review.sh`.
+- Fallback, and when you are Codex: start a reviewer as a separate agent with fresh context, such as a subagent. Give it the prompt in `references/reviewer.md`, the base and head commits, and the review round. On round two and later, also give it the previous findings and your disposition of each.
 - If your agent cannot start a separate agent, tell the user and ask how to proceed. A review in your own context is not independent.
 - Read every finding in full and act on it under the `review-severity` rule:
   - Real blocker → fix it, commit and run the next round.
   - Unsupported blocker → decline it with concrete evidence and run the next round with that evidence.
   - Advisory → fold it in only as that rule allows; list the rest in the PR body.
 - If the reviewer still blocks a finding you declined, stop and show the user both sides. Do not loop.
-- When the reviewer returns `APPROVED`, proceed to Step 3.
+- When the reviewer returns `APPROVED`, or the verdict `approve` from the script, proceed to Step 3.
 
 ## Step 3 — Pull Request
 

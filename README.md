@@ -2,7 +2,7 @@
 
 An [ACR](https://context.supply/) package of rules and skills for AI coding agents.
 
-**Status:** 1.0.1.
+**Status:** 1.0.2.
 
 ## Contents
 
@@ -38,7 +38,7 @@ An [ACR](https://context.supply/) package of rules and skills for AI coding agen
 | Rule | `rules/agent/script-as-black-box.md` | A skill describes a script's inputs, outputs and failures, never its thresholds or conditions; applies only to skill files |
 | Hook | `hooks/git-sync.sh` | At session start: fetch `origin`, fast-forward a clean default branch that is checked out and behind, report every other state |
 | Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
-| Skill | `skills/release` | Readiness, independent local review by a separate agent, PR, CI watch, then merge and release only after your approval |
+| Skill | `skills/release` | Readiness, independent local review by a separate agent (a one-shot Codex reviewer in a Rex window when Rex and `codex` are available), PR, CI watch, then merge and release only after your approval |
 
 ## Scope
 
@@ -77,7 +77,7 @@ rules/                      Rules: Markdown files loaded into the agent's contex
   agent/                    How the agent works and reports
 skills/                     Skills: one directory per skill, each with a SKILL.md
 hooks/                      Hooks: scripts ACR registers with the agent
-tests/                      Tests for the hooks
+tests/                      Tests for the hooks and skill scripts
 evals/                      Eval scenarios for the rules; not shipped
 scripts/run-evals.sh        Runs the eval scenarios
 scripts/check-realization.sh  Checks the package realizes for every agent
@@ -107,10 +107,11 @@ Publish a release from a clean checkout whose `HEAD` carries the tag
 acr publish
 ```
 
-Run the hook tests:
+Run the tests for the hooks and skill scripts:
 
 ```sh
 bash tests/git-sync.sh
+bash tests/rex-review.sh
 ```
 
 ### Evals
@@ -130,3 +131,5 @@ scripts/run-evals.sh --no-agent           # every scenario must FAIL
 Each scenario is one agent session and costs about $0.25 to $0.70 on Opus.
 The runner prints the cost per scenario and keeps every run directory for
 reading. The release flow, which opens a real pull request, is not covered.
+`rex-review` runs only its local review step and needs Rex and a signed-in
+`codex`: run it from a Rex terminal; it opens a Codex reviewer window.

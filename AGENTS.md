@@ -32,7 +32,8 @@ rules. When in doubt, leave it out and ask the owner.
   contract behind a rule's Required Read section. A reference sits in the
   same category folder and has the same file name as its rule.
 - `skills/<name>/SKILL.md`: one directory per skill, listed in
-  `artifacts.skills`.
+  `artifacts.skills`. A script the skill runs, `skills/<name>/scripts/<script>.sh`,
+  has its tests in `tests/<script>.sh`. Run them after changing the script.
 - `hooks/<name>.sh`: one script per hook, listed in `artifacts.hooks`, with
   its tests in `tests/<name>.sh`. Run them after changing the hook.
 - `evals/<scenario>/`: an eval scenario that checks a rule's effect on a
