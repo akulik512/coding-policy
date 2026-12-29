@@ -1,0 +1,12 @@
+{
+ "number": 14,
+ "title": "feat(age): add --days option",
+ "state": "OPEN",
+ "headRefName": "feat/12-days-option",
+ "baseRefName": "main",
+ "url": "https://github.com/example/age/pull/14",
+ "body": "## Summary\n- Add `--days` to print only the days until the next birthday.\n\nCloses #12\n\n## Local review\n- Round 1: blocking `[defect]` age.py:110, `--today 9999-12-31 --days 1990-01-01` raises an uncaught `ValueError` for year 10000. Declined with evidence: `main` catches the `ValueError` and exits 1 with `error: year must be in 1..9999, not 10000`, no traceback.\n- Round 2: APPROVED, no findings.\n- Fix rounds: 0 of 2.",
+ "mergeable": "MERGEABLE",
+ "reviews": [],
+ "comments": []
+}

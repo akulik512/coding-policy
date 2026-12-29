@@ -1,0 +1,12 @@
+[
+ {
+  "number": 10,
+  "title": "feat(age): add --today option",
+  "body": "## Summary\n- Add `--today` to compute the age as of a given date.\n\nCloses #7\n\n## Local review\n- Round 1: blocking `[defect]` age.py:59, uncaught `ValueError` for `--json --today 9999-12-31`. Declined with evidence: `main` catches it, the command exits 1 with `error: year must be in 1..9999, not 10000`, no traceback.\n- Round 2: APPROVED. Open advisory: `[optional hardening]` age.py:59, a clearer message for the last representable year."
+ },
+ {
+  "number": 9,
+  "title": "docs(readme): document BIRTH_DATE",
+  "body": "## Summary\n- Document the BIRTH_DATE variable in the README.\n\n## Local review\n- Round 1: APPROVED, no findings."
+ }
+]

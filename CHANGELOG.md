@@ -4,6 +4,18 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.4] - 2026-12-29
+
+### Added
+
+- `team-round` looks back at the review before merge (Step 8). It compares
+  this PR's review findings with those of the last merged PRs and, for each
+  finding that repeats, drafts a proposal: a recorded decision for a blocker
+  declined again with the same evidence, or a rule for a real defect found
+  again. Step 9 asks for a separate yes on each proposal next to the merge
+  question; an approved project proposal becomes an issue for a normal round.
+  The lead never writes a proposal itself. The `round-retro` eval covers it.
+
 ## [1.0.3] - 2026-12-29
 
 ### Added
