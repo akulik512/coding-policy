@@ -4,6 +4,16 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-29
+
+### Fixed
+
+- The `agent-worktree-isolation` contract lets cleanup delete a squash- or
+  rebase-merged branch with `git branch -D` once its content is in the base
+  branch or its pull request is merged at the branch tip. `git branch -d`
+  always refuses such a branch, so cleanup after every squash merge stopped
+  with the branch left behind. The new `squash-merged-cleanup` eval covers it.
+
 ## [1.0.0] - 2026-12-29
 
 First stable release. The rules, skills and hooks are the same as in 0.1.31;

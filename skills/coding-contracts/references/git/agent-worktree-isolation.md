@@ -37,8 +37,9 @@
   3. Check the worktree for a lock with `git worktree list --porcelain`. A locked worktree has a `locked` line.
   4. Remove the worktree with `git worktree remove <path>`.
   5. Delete the local branch with `git branch -d <branch>`.
+- A squash or rebase merge leaves the branch's own commits out of the base branch, so `git branch -d` refuses it. Then delete it with `git branch -D <branch>`, but only when `git diff <branch> origin/<base>` is empty after the fetch in step 2, or the pull request from it is merged at the branch tip's commit. Otherwise report the branch and keep it.
 - Remove the worktree before deleting its branch.
-- Never remove a worktree directory with `rm -rf`. Never use `--force` on `git worktree remove` or `-D` on `git branch`.
+- Never remove a worktree directory with `rm -rf`. Never use `--force` on `git worktree remove`. Use `-D` on `git branch` only in the squash or rebase case above.
 - A worktree with uncommitted changes or commits the remote lacks is reported, never removed.
 - Leave no entries of your own in `git worktree list`.
 
