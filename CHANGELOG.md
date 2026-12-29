@@ -4,19 +4,10 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
-## [1.0.4] - 2026-12-29
+## [1.1.0] - 2026-12-29
 
-### Added
-
-- `team-round` looks back at the review before merge (Step 8). It compares
-  this PR's review findings with those of the last merged PRs and, for each
-  finding that repeats, drafts a proposal: a recorded decision for a blocker
-  declined again with the same evidence, or a rule for a real defect found
-  again. Step 9 asks for a separate yes on each proposal next to the merge
-  question; an approved project proposal becomes an issue for a normal round.
-  The lead never writes a proposal itself. The `round-retro` eval covers it.
-
-## [1.0.3] - 2026-12-29
+First minor release after 1.0.1. It contains the unreleased 1.0.2, 1.0.3 and
+1.0.4.
 
 ### Added
 
@@ -33,8 +24,13 @@ and the package uses [Semantic Versioning](https://semver.org/).
   the round stops before any worktree on a bad issue.
 - `scripts/run-evals.sh` puts a scenario's `bin/` first on the agent's
   `PATH`, for stub commands such as `gh`.
-
-## [1.0.2] - 2026-12-29
+- `team-round` looks back at the review before merge (Step 8). It compares
+  this PR's review findings with those of the last merged PRs and, for each
+  finding that repeats, drafts a proposal: a recorded decision for a blocker
+  declined again with the same evidence, or a rule for a real defect found
+  again. Step 9 asks for a separate yes on each proposal next to the merge
+  question; an approved project proposal becomes an issue for a normal round.
+  The lead never writes a proposal itself. The `round-retro` eval covers it.
 
 ### Changed
 
