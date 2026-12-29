@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Stub gh: a signed-in account and the scenario's one issue, from issue.json.
+case "$1 $2" in
+  "auth status") echo "Logged in to github.com account eval"; exit 0 ;;
+  "issue view") cat "$(dirname "$0")/../issue.json" ;;
+  *) echo "stub gh: unsupported command: gh $*" >&2; exit 1 ;;
+esac

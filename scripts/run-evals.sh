@@ -107,6 +107,8 @@ for name in "${scenarios[@]}"; do
     if [ -f "$dir/env" ]; then
       while IFS= read -r pair; do [ -n "$pair" ] && env_args+=("$pair"); done <"$dir/env"
     fi
+    # A scenario's bin/ holds stub commands, such as gh, found first on PATH.
+    [ -d "$dir/bin" ] && env_args+=("PATH=$dir/bin:$PATH")
     model_args=()
     [ -z "$model" ] || model_args=(--model "$model")
     (cd "$run/repo" && env ${env_args[@]+"${env_args[@]}"} claude -p "$(cat "$dir/task.md")" \

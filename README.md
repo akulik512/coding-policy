@@ -2,7 +2,7 @@
 
 An [ACR](https://context.supply/) package of rules and skills for AI coding agents.
 
-**Status:** 1.0.2.
+**Status:** 1.0.3.
 
 ## Contents
 
@@ -39,6 +39,7 @@ An [ACR](https://context.supply/) package of rules and skills for AI coding agen
 | Hook | `hooks/git-sync.sh` | At session start: fetch `origin`, fast-forward a clean default branch that is checked out and behind, report every other state |
 | Skill | `skills/coding-contracts` | Full contracts behind the short rules, read on demand from `references/` |
 | Skill | `skills/release` | Readiness, independent local review by a separate agent (a one-shot Codex reviewer in a Rex window when Rex and `codex` are available), PR, CI watch, then merge and release only after your approval |
+| Skill | `skills/team-round` | In Rex: take one GitHub issue with numbered acceptance criteria, have a one-shot developer agent write it in a task worktree, check it, then hand it to `release` for review, PR and merge after your approval |
 
 ## Scope
 
@@ -112,6 +113,8 @@ Run the tests for the hooks and skill scripts:
 ```sh
 bash tests/git-sync.sh
 bash tests/rex-review.sh
+bash tests/prepare-worktree.sh
+bash tests/run-dev.sh
 ```
 
 ### Evals
