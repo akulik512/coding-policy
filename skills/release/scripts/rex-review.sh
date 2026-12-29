@@ -14,8 +14,9 @@
 #   On exit 3: {"unavailable": "<reason>"}.
 # Diagnostics (stderr): the directory holding the brief, the reviewer's log and
 #   the verdict, and the reason for any failure.
-# Exit: 0 verdict printed; 1 the reviewer failed or returned no verdict for
-#   HEAD; 2 bad arguments; 3 not inside Rex or `codex` not installed.
+# Exit: 0 verdict printed; 1 the reviewer failed, returned no verdict for HEAD,
+#   or a verdict that contradicts its findings; 2 bad arguments; 3 not inside
+#   Rex or `codex` not installed.
 # Side effects: opens one unfocused Rex window that closes when the reviewer
 #   exits, and writes only under a new temporary directory. The reviewer runs
 #   in Codex's read-only sandbox, so it cannot change the checkout.
@@ -100,6 +101,15 @@ if [ "$status" -ne 0 ]; then
 fi
 if [ ! -s "$work/verdict.json" ] || ! grep -q "$head" "$work/verdict.json"; then
   echo "rex-review: no verdict for $head; see $work/review.log" >&2
+  exit 1
+fi
+# The schema cannot tie the verdict to the findings: changes-requested if and
+# only if a finding is blocking. Keys and values come from the schema.
+blocking=0 approve=0
+grep -Eq '"blocking"[[:space:]]*:[[:space:]]*true' "$work/verdict.json" && blocking=1
+grep -Eq '"verdict"[[:space:]]*:[[:space:]]*"approve"' "$work/verdict.json" && approve=1
+if [ "$blocking" -eq "$approve" ]; then
+  echo "rex-review: verdict contradicts its findings; see $work/verdict.json" >&2
   exit 1
 fi
 cat "$work/verdict.json"

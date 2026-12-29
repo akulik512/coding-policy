@@ -46,7 +46,7 @@ while [ $# -gt 0 ]; do
 done
 cat >"$FAKE_LOG/brief"
 [ "${FAKE_EXIT:-0}" -eq 0 ] || exit "$FAKE_EXIT"
-printf '{"sha":"%s","verdict":"approve","findings":[]}' "$FAKE_VERDICT_SHA" >"$out"
+printf '{"sha":"%s","verdict":"%s","findings":[%s]}' "$FAKE_VERDICT_SHA" "${FAKE_VERDICT:-approve}" "${FAKE_FINDINGS:-}" >"$out"
 EOF
 ln -s "$work/bin/rex" "$work/nocodex/rex"
 chmod +x "$work/bin/rex" "$work/bin/codex"
@@ -112,6 +112,18 @@ echo "== verdict for another commit"
 setup other-sha
 FAKE_VERDICT_SHA=$base run "$work/bin" "$base" HEAD 1
 check "exits 1" test $? -eq 1
+
+echo "== verdict contradicts its findings"
+blocker='{"tag":"defect","blocking":true,"file":"file.txt","line":2,"finding":"f","evidence":"e","remedy":"r"}'
+setup approve-with-blocker
+FAKE_FINDINGS=$blocker run "$work/bin" "$base" HEAD 1
+check "approve with a blocking finding exits 1" test $? -eq 1
+setup changes-without-blocker
+FAKE_VERDICT=changes-requested run "$work/bin" "$base" HEAD 1
+check "changes-requested without a blocking finding exits 1" test $? -eq 1
+setup changes-with-blocker
+FAKE_VERDICT=changes-requested FAKE_FINDINGS=$blocker run "$work/bin" "$base" HEAD 1
+check "changes-requested with a blocking finding exits 0" test $? -eq 0
 
 echo "== later round"
 setup round2
