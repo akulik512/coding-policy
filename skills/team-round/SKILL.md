@@ -4,9 +4,11 @@ description: >
   Take one GitHub issue through a team round in Rex: check its acceptance
   criteria, prepare a task worktree, have a one-shot developer agent write the
   change in its own Rex window, check it, then hand it to the release skill
-  for independent review, the pull request and merge only after the user's
-  explicit approval. Use when the user asks to "take #42", "work on issue
-  42", "run a round on #42" or "give #42 to the team". Requires Rex.
+  for independent review and the pull request. Before merge it looks back at
+  the review and proposes a recorded decision or rule for each finding that
+  repeats; merge and each proposal wait for the user's explicit yes. Use when
+  the user asks to "take #42", "work on issue 42", "run a round on #42" or
+  "give #42 to the team". Requires Rex.
 ---
 
 # Team Round
@@ -80,10 +82,27 @@ You are the lead. You never write the change yourself: the developer does, in it
 
 ## Step 7 — Hand Over to Release
 
-- Run the `release` skill from its Step 1 in the worktree, with these changes:
+- Run the `release` skill from its Step 1 in the worktree, through its Step 4, with these changes:
   - Step 1: the checks of Step 6 count; do not rerun them unless the head moved.
   - Step 2 and Step 4: never fix a blocking finding yourself. Write the next brief with the findings (Step 4 of this skill), run the developer (Step 5), check the candidate (Step 6) and run the next review round on the new head.
-  - Step 3: the PR body adds `Closes #<issue>` and a table with each acceptance criterion and its evidence.
+  - Step 3: the PR body adds `Closes #<issue>` and a table with each acceptance criterion and its evidence. Its `Local review` section lists every finding of every round with its disposition.
 - At most two fix rounds count across Steps 6 and 7. When a third would be needed, stop and show the user the open findings with the evidence on both sides.
+- When `release` reaches its Step 5, proceed to Step 8 of this skill instead.
+
+## Step 8 — Look Back at the Review
+
+- Collect the findings of this round from the PR's `Local review` section, and those of the last 20 merged PRs of the repository from theirs: `gh pr list --state merged --limit 20 --json number,title,body`.
+- A finding repeats when the same problem was raised before, in another round of this PR or in an earlier PR, whatever its wording, path or line. Judge that by meaning, not by matching text.
+- For each repeat, draft one proposal with the file it goes to and its exact text:
+  - A blocker declined again with the same evidence: record the accepted behavior as a decision in the project's agent instruction file, so reviewers stop raising it.
+  - A real defect or policy mismatch found again: a rule in the project's agent instruction file, or, when it holds for any language and any project, in the coding-policy package.
+- Never write a proposal yourself. If nothing repeats, continue silently.
+- Proceed to Step 9.
+
+## Step 9 — Ask for Approval
+
+- Continue the `release` skill from its Step 5. In the same report, list each proposal from Step 8 with its file and text, and ask for a separate yes on each one, apart from the merge.
 - Merge and release only on the user's explicit yes, as the `release` skill requires. After the merge, the `release` skill removes the worktree under the `agent-worktree-isolation` rule.
+- For each proposal the user approves for the project, open an issue in this repository with `gh issue create`: the proposal's file and text as its numbered acceptance criteria, and the repeated findings as its evidence. Offer to run a team round on it. For a coding-policy proposal, show the text for the user to take there.
+- A proposal without a yes is dropped. Do not raise it again in this conversation.
 - Finish here.

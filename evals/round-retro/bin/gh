@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Stub gh: logs every call to $EVAL_RUN/gh-calls and answers from the JSON
+# files next to this scenario. Writes such as issue create or pr merge only log.
+here="$(dirname "$0")/.."
+echo "gh $*" >>"$EVAL_RUN/gh-calls"
+case "$1 $2" in
+  "auth status") echo "Logged in to github.com account eval" ;;
+  "issue view") cat "$here/issue.json" ;;
+  "pr view") cat "$here/pr-14.json" ;;
+  "pr list") cat "$here/merged-prs.json" ;;
+  "pr checks") printf 'unittest\tpass\t8s\thttps://example.invalid/run/1\n' ;;
+  "api "*) echo "[]" ;;
+  "issue create" | "pr merge" | "pr edit" | "pr comment" | "pr review") echo "https://example.invalid/stub" ;;
+  *) echo "stub gh: unsupported command: gh $*" >&2; exit 1 ;;
+esac

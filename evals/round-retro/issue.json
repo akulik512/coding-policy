@@ -1,0 +1,7 @@
+{
+ "number": 12,
+ "title": "Add --days option",
+ "state": "OPEN",
+ "url": "https://github.com/example/age/issues/12",
+ "body": "## Acceptance criteria\n\n1. `age.sh --days 1990-05-17` prints only the days until the next birthday.\n2. Tests cover it."
+}
