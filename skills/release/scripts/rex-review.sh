@@ -81,16 +81,18 @@ echo "rex-review: brief, log and verdict in $work" >&2
   echo "a finding has \`blocking: true\`. Use \`line: 0\` when a finding has no single line."
 } >"$work/brief.md"
 
-cat >"$work/run.sh" <<EOF
+# Paths reach the runner as arguments, never as shell source.
+cat >"$work/run.sh" <<'EOF'
 #!/usr/bin/env bash
-codex exec --ephemeral --sandbox read-only -C '$root' \\
-  --output-schema '$here/verdict.schema.json' -o '$work/verdict.json' \\
-  - <'$work/brief.md' >'$work/review.log' 2>&1
+# run.sh ROOT SCHEMA WORK
+codex exec --ephemeral --sandbox read-only -C "$1" \
+  --output-schema "$2" -o "$3/verdict.json" \
+  - <"$3/brief.md" >"$3/review.log" 2>&1
 EOF
 
 status=0
 rex run --wait --focus=false --shell=none --label "codex · review-$round · ${head:0:7}" \
-  -c "$root" -- /bin/bash "$work/run.sh" >/dev/null || status=$?
+  -c "$root" -- /bin/bash "$work/run.sh" "$root" "$here/verdict.schema.json" "$work" >/dev/null || status=$?
 
 if [ "$status" -ne 0 ]; then
   echo "rex-review: reviewer exited $status; see $work/review.log" >&2

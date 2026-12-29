@@ -10,7 +10,7 @@
 set -uo pipefail
 
 script="$(cd "$(dirname "$0")/.." && pwd -P)/skills/release/scripts/rex-review.sh"
-work="$(mktemp -d)"
+work="$(cd "$(mktemp -d)" && pwd -P)"
 trap 'rm -rf "$work"' EXIT
 failures=0
 
@@ -83,6 +83,12 @@ check "runs codex read-only and ephemeral" grep -q -- "--ephemeral --sandbox rea
 check "brief carries the reviewer prompt" grep -q "You are an independent code reviewer" "$FAKE_LOG/brief"
 check "brief names base, head and round" grep -q "Base: $base. Head: $head. Round 1." "$FAKE_LOG/brief"
 check "brief names the instruction file" grep -q '`CLAUDE.md`' "$FAKE_LOG/brief"
+
+echo "== checkout path with a quote"
+setup "it's here"
+run "$work/bin" "$base" HEAD 1
+check "exits 0" test $? -eq 0
+check "codex gets the path intact" grep -q -- "-C $repo " "$FAKE_LOG/args"
 
 echo "== not inside Rex"
 setup no-rex
