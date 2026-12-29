@@ -112,6 +112,10 @@ echo "== verdict for another commit"
 setup other-sha
 FAKE_VERDICT_SHA=$base run "$work/bin" "$base" HEAD 1
 check "exits 1" test $? -eq 1
+setup head-only-in-evidence
+FAKE_VERDICT_SHA=$base FAKE_FINDINGS='{"tag":"optional hardening","blocking":false,"file":"file.txt","line":2,"finding":"f","evidence":"seen at '"$head"'","remedy":"r"}' \
+  run "$work/bin" "$base" HEAD 1
+check "head SHA only in the evidence exits 1" test $? -eq 1
 
 echo "== verdict contradicts its findings"
 blocker='{"tag":"defect","blocking":true,"file":"file.txt","line":2,"finding":"f","evidence":"e","remedy":"r"}'

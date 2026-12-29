@@ -99,7 +99,8 @@ if [ "$status" -ne 0 ]; then
   echo "rex-review: reviewer exited $status; see $work/review.log" >&2
   exit 1
 fi
-if [ ! -s "$work/verdict.json" ] || ! grep -q "$head" "$work/verdict.json"; then
+if [ ! -s "$work/verdict.json" ] ||
+  ! grep -Eq "\"sha\"[[:space:]]*:[[:space:]]*\"$head\"" "$work/verdict.json"; then
   echo "rex-review: no verdict for $head; see $work/review.log" >&2
   exit 1
 fi
