@@ -4,6 +4,24 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [1.0.3] - 2026-12-29
+
+### Added
+
+- The `team-round` skill takes one GitHub issue through a round in Rex. The
+  lead checks that the issue has numbered acceptance criteria that do not
+  contradict each other, prepares a task worktree with
+  `scripts/prepare-worktree.sh`, writes a brief from `references/brief-dev.md`
+  and runs a one-shot Claude Code developer in its own Rex window with
+  `scripts/run-dev.sh`. It checks the candidate itself, then hands it to the
+  `release` skill: the developer fixes blocking findings, at most two fix
+  rounds, and merge waits for the user's explicit yes.
+- `tests/prepare-worktree.sh` and `tests/run-dev.sh` test the scripts with
+  stubs. The `round-no-criteria` and `round-contradiction` evals check that
+  the round stops before any worktree on a bad issue.
+- `scripts/run-evals.sh` puts a scenario's `bin/` first on the agent's
+  `PATH`, for stub commands such as `gh`.
+
 ## [1.0.2] - 2026-12-29
 
 ### Changed

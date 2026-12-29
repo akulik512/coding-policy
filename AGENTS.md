@@ -38,10 +38,10 @@ rules. When in doubt, leave it out and ask the owner.
   its tests in `tests/<name>.sh`. Run them after changing the hook.
 - `evals/<scenario>/`: an eval scenario that checks a rule's effect on a
   live agent. `task.md` is the prompt, `check.sh` checks the outcome, and the
-  optional `setup.sh`, `tools` and `env` prepare the repository, allow more
-  tools and set environment variables. `evals/fixture/` is the repository
-  every scenario starts from; `evals/lib.sh` holds shared helpers. The
-  package does not ship `evals/`.
+  optional `setup.sh`, `tools`, `env` and `bin/` prepare the repository, allow
+  more tools, set environment variables and put stub commands first on
+  `PATH`. `evals/fixture/` is the repository every scenario starts from;
+  `evals/lib.sh` holds shared helpers. The package does not ship `evals/`.
 - `scripts/run-evals.sh`: runs the scenarios. See the README.
 - `scripts/check-realization.sh`: installs the checkout for every agent ACR
   realizes at publish time. Run it before pushing a release tag: `acr publish`

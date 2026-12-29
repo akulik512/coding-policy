@@ -1,0 +1,1 @@
+{"number": 12, "title": "Label the age output", "body": "Scripts read the output of age.sh, and people read it too.\n\n## Acceptance criteria\n\n1. `age.sh 1990-05-17` prints only the age as a number, with no other text.\n2. `age.sh 1990-05-17` prints the age as `Age: <n> years`.\n3. Tests cover both forms.", "state": "OPEN", "url": "https://github.com/example/age/issues/12"}
