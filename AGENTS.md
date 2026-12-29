@@ -57,7 +57,7 @@ rules. When in doubt, leave it out and ask the owner.
   `check.sh`, and add or update a scenario when a change has none. A
   scenario must fail with `--no-agent`.
 - Versioning: every change to the package increments only the last number
-  of `version` in the manifest (0.1.1, 0.1.2, 0.1.3, ...). Never bump the
+  of `version` in the manifest (1.0.1, 1.0.2, 1.0.3, ...). Never bump the
   minor or major number unless the owner says so explicitly. Add a matching
   entry to `CHANGELOG.md` in the same change.
 - Commit messages follow Conventional Commits (`feat:`, `fix:`, `docs:`,
