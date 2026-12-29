@@ -39,6 +39,12 @@ base=${head_ref#origin/}
 path="$HOME/.worktrees/$(basename "$root")-$issue"
 
 if [ -e "$path" ]; then
+  ours="$(cd "$(git rev-parse --git-common-dir)" && pwd -P)"
+  theirs="$(cd "$path" && cd "$(git rev-parse --git-common-dir 2>/dev/null || echo /nonexistent)" 2>/dev/null && pwd -P || true)"
+  if [ "$theirs" != "$ours" ]; then
+    echo "$path belongs to another repository; finish or remove that work first" >&2
+    exit 1
+  fi
   current="$(git -C "$path" branch --show-current 2>/dev/null || true)"
   if [ "$current" != "$branch" ]; then
     echo "$path exists and is not on $branch; finish or remove that work first" >&2

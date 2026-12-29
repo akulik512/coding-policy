@@ -85,6 +85,13 @@ run 42 feat/42-other
 check "exits 1" test $? -eq 1
 check "says the path is taken" grep -q "is not on feat/42-other" "$case_dir/err"
 
+echo "== path taken by another repository"
+setup other-repo
+git init -q -b fix/42-csv-timeout "$wt"
+run 42 fix/42-csv-timeout
+check "exits 1" test $? -eq 1
+check "says the path belongs elsewhere" grep -q "belongs to another repository" "$case_dir/err"
+
 echo "== branch already exists"
 setup branch-taken
 git -C "$repo" branch fix/42-csv-timeout
