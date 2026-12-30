@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Run one local review round as a one-shot Codex reviewer in its own Rex window.
 #
-# Usage: rex-review.sh BASE HEAD ROUND [PREVIOUS]
+# Usage: rex-review.sh [--task TASK] BASE HEAD ROUND [PREVIOUS]
+#   TASK      file with the task the change implements, such as the issue
+#             with its acceptance criteria; optional
 #   BASE      base commit or ref of the change
 #   HEAD      head commit or ref to review; resolved to its full SHA
 #   ROUND     review round number, 1 for the first
@@ -30,7 +32,13 @@ unavailable() {
   exit 3
 }
 
-[ $# -ge 3 ] && [ $# -le 4 ] || { sed -n '2,13p' "$0" >&2; exit 2; }
+task=""
+if [ "${1:-}" = "--task" ]; then
+  [ $# -ge 2 ] && [ -f "$2" ] || { echo "--task needs an existing file" >&2; exit 2; }
+  task=$2
+  shift 2
+fi
+[ $# -ge 3 ] && [ $# -le 4 ] || { sed -n '2,15p' "$0" >&2; exit 2; }
 base=$1 head_ref=$2 round=$3 previous=${4:-}
 case $round in '' | *[!0-9]*) echo "ROUND must be a number: $round" >&2; exit 2 ;; esac
 if [ "$round" -gt 1 ] && [ ! -f "$previous" ]; then
@@ -67,6 +75,12 @@ echo "rex-review: brief, log and verdict in $work" >&2
   fi
   if [ -n "$contracts" ]; then
     echo "- Rule contracts named \`skills/coding-contracts/references/...\` are installed under \`${contracts#"$root"/}\`."
+  fi
+  if [ -n "$task" ]; then
+    echo
+    echo "## The Task"
+    echo
+    cat "$task"
   fi
   if [ -n "$previous" ]; then
     echo

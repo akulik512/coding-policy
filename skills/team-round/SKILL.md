@@ -84,6 +84,7 @@ You are the lead. You never write the change yourself: the developer does, in it
 
 - Run the `release` skill from its Step 1 in the worktree, through its Step 4, with these changes:
   - Step 1: the checks of Step 6 count; do not rerun them unless the head moved.
+  - Step 2: pass the issue as the task, its title and body verbatim, in `.round/task.md`.
   - Step 2 and Step 4: never fix a blocking finding yourself. Write the next brief with the findings (Step 4 of this skill), run the developer (Step 5), check the candidate (Step 6) and run the next review round on the new head.
   - Step 3: the PR body adds `Closes #<issue>` and a table with each acceptance criterion and its evidence. Its `Local review` section lists every finding of every round with its disposition.
 - At most two fix rounds count across Steps 6 and 7. When a third would be needed, stop and show the user the open findings with the evidence on both sides.

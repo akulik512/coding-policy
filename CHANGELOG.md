@@ -4,6 +4,18 @@ All notable changes to this package are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the package uses [Semantic Versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-30
+
+### Changed
+
+- The local reviewer sees the task. `rex-review.sh` takes an optional
+  `--task FILE` and puts its text in the reviewer's brief; the `release`
+  skill passes the task when the change implements one, and `team-round`
+  always passes the issue. The reviewer prompt takes the task's acceptance
+  criteria as the scope of the review: a defect in code the change carries
+  over unchanged, outside what the task asks to change, is advisory. Before,
+  the reviewer learned the scope only from the dispositions of later rounds.
+
 ## [1.1.0] - 2026-12-29
 
 First minor release after 1.0.1. It contains the unreleased 1.0.2, 1.0.3 and
