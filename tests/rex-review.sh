@@ -138,4 +138,19 @@ run "$work/bin" "$base" HEAD 2 "$work/previous.md"
 check "with PREVIOUS exits 0" test $? -eq 0
 check "brief carries the previous findings" grep -q "declined, evidence attached" "$FAKE_LOG/brief"
 
+echo "== task"
+setup task
+run "$work/bin" "$base" HEAD 1
+check "without a task the brief has no task section" sh -c '! grep -q "^## The Task" "$1"' _ "$FAKE_LOG/brief"
+printf '### Move the files\n\n1. Only the package line changes.\n' >"$work/task.md"
+run "$work/bin" --task "$work/task.md" "$base" HEAD 1
+check "with a task exits 0" test $? -eq 0
+check "brief carries the task" grep -q "Only the package line changes." "$FAKE_LOG/brief"
+check "task comes before the answer format" sh -c 'awk "/^## The Task/{t=NR} /^## Answer Format/{a=NR} END{exit !(t && t<a)}" "$1"' _ "$FAKE_LOG/brief"
+run "$work/bin" --task "$work/missing.md" "$base" HEAD 1
+check "missing task file exits 2" test $? -eq 2
+run "$work/bin" --task "$work/task.md" "$base" HEAD 2 "$work/previous.md"
+check "task with PREVIOUS exits 0" test $? -eq 0
+check "brief carries both" sh -c 'grep -q "Only the package line" "$1" && grep -q "declined, evidence attached" "$1"' _ "$FAKE_LOG/brief"
+
 [ "$failures" -eq 0 ]
